@@ -48,6 +48,10 @@ Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/ru
 
 C przygotowuje konfigurację w ramach #217 na podstawie `docs/shared-staging.md`. Administrator zaproponował VM z Ubuntu i adres `nauka.pb.edu.pl/test/` za reverse proxy. Wersja systemu, adres i dostęp SSH/HTTPS do potwierdzenia. Sprawdzić prefiks URL, static, cookies i przekierowania. Izolowana baza, dane syntetyczne, sekrety poza repozytorium, ograniczony SSH, backup i rollback. Przed udostępnieniem sprawdzić działanie widoków i uprawnień przy `DEBUG=False`; konfiguracja `APP_ENV=staging` wymaga osobnej weryfikacji. Lokalny test #246 na zintegrowanym dev przeprowadzić niezależnie od VM.
 
+## Lokalna próba reverse proxy
+
+[#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) — @kolyasiquez: sprawdzić prefiks /test/, static, logowanie i przekierowania, cookies i CSRF. Nie czekać na VM. Uzgodnić adresy ACS z #249; docelowa konfiguracja HTTPS z administratorem.
+
 ## Logowanie uczelniane
 
 [#249](https://github.com/zio-wi-pb-mc/pb-science-office/issues/249): SAML2 z `login.pb.edu.pl`, metadane SP/IdP do uzgodnienia. Lokalne konta testowe na pierwsze Demo; role i przypisania pozostają w aplikacji. Nie udostępniamy studentom LDAP ani sekretów.
