@@ -18,6 +18,18 @@
 
 **13 otwartych PR-ów:** #174, #239, #240, #247, #248, #250, #251, #252, #257, #259, #261, #262, #263. [Lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
+## Nowe przydziały — 30 listopada
+
+| Zadanie | Wykonawca |
+|---|---|
+| [#264](https://github.com/zio-wi-pb-mc/pb-science-office/issues/264) — odbiór finansów | @Olinda-M |
+| [#265](https://github.com/zio-wi-pb-mc/pb-science-office/issues/265) — kontrola migracji | @Orangunio |
+| [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) — reverse proxy | @kolyasiquez |
+| [#267](https://github.com/zio-wi-pb-mc/pb-science-office/issues/267) — przypisania | @NacomiTagiera |
+| [#253](https://github.com/zio-wi-pb-mc/pb-science-office/issues/253) — poprawka testu F01 | @Camed |
+
+[Pełna lista zadań i wykonawców](16-propozycje-zadan-po-audycie.md).
+
 ## Aktywność studentów — 10–18 listopada
 
 **Historyczne zestawienie: 16 scalonych PR w okresie 10–18 listopada, 12 różnych autorów, 5 zespołów.** To nowa aktywność i realna implementacja, ale PR-y mają różny zakres. Tabela opisuje *zakończone scalenia*, nie punkty i nie indywidualne oceny.
