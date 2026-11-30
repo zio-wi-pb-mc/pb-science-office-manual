@@ -1,38 +1,22 @@
 # Dashboard projektu i leaderboard
 
-**Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Każdy zespół może wybierać własne zadania lub wspierać inne zespoły; roadmapa pokazuje najbardziej potrzebne kierunki pracy.
+**Stan 30.11.2026:** `dev` = `aa93c8f8`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/45660791018). Studenci zintegrowali [#235](https://github.com/zio-wi-pb-mc/pb-science-office/pull/235), [#237](https://github.com/zio-wi-pb-mc/pb-science-office/pull/237) i [#236](https://github.com/zio-wi-pb-mc/pb-science-office/pull/236). Niezależny odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) jeszcze trwa (brak raportu końcowego).
 
-**Stan techniczny sprawdzony 25.11.2026: `dev` nadal `e8d94872` ([ostatni CI PASS z 18.11](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/44258929850)); kluczowe PR-y są na gałęziach, nie na `dev`.** Leaderboard: audyt 30.11, z punktem wyjścia w zatwierdzonym snapshotcie z 03.11, zgodnie z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86).
+## Aktualny stan produktu
 
-## Zasady współpracy między zespołami
+| Obszar | Stan |
+|---|---|
+| Projekty i dostęp | #235/#237/#236 scalone, CI dev PASS; #221 i #246 oczekują odbioru |
+| Finanse | #248–252 otwarte, CI PASS na gałęziach; #248 konflikt, brak w dev |
+| Import | #259 otwarty, CI PASS, adapter do ORM; import finansów jeszcze poza zakresem |
+| F02 | #261–263 otwarte; #263 błędna baza main i szeroki diff |
+| F01 | #239 poprawiony raport, APPROVE; #253 osobno |
+| Role PostgreSQL | #247 konflikt i CI FAIL |
+| F3 wyszukiwanie | #257 konflikt, brak CI aktualnego HEAD |
+| Staging i SAML2 | #217 i #249, serwer jeszcze niepotwierdzony |
+| Backup/doctor | #230 czeka na niezależny raport; #196 odebrano i zamknięto |
 
-**Sześć zespołów A–F współpracuje nad jedną aplikacją.** Zachowujemy indywidualną punktację, dotychczasowych liderów i dwa terminy zajęć. Dopuszczamy wspólne realizowanie fragmentów innych zespołów: B pomaga F przy formularzach, D przy modelu PostgreSQL, C przy odbiorze uprawnień i Demo, A przy modelu finansów. Studenci i liderzy ustalają swój udział w odpowiednich Issues.
-
-Oceniamy rzeczywisty wkład studentów — również review, testy, integrację i pomoc poza własnym zespołem — zgodnie z [zasadami oceniania](08-ocenianie.md) i [leaderboardem #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Historyczny snapshot z 03.11 pozostał punktem wyjścia; nowe punkty dopisano po audycie 18.11.
-
-## Praca równoległa
-
-A i D mogą już przygotowywać przyrosty na uzgodnionym HEAD #237, C rozpocząć próbny odbiór zintegrowanej gałęzi #236, a B pomóc w niezależnym review formularzy CRUD. Zależne PR-y oznaczamy jako Draft z podanym SHA bazowym; po integracji aktualizujemy je do `dev` i ponawiamy CI. Końcowy odbiór dotyczy zintegrowanego `dev`. Zachowujemy właścicieli zadań i indywidualne rozliczenie wkładu. C równolegle przygotowuje wspólne środowisko testowe (#217); dostępność serwera uczelni pozostaje do uzgodnienia.
-
-## Gotowość produktu — stan 25 listopada
-
-| Element | Obecny stan | Co dalej |
-|---|---|---|
-| CI dla `dev` | `e8d94872`, CI PASS **18.11**, brak kolejnych merge | Studenci integrują #235 → #237 → #236 i powtarzają CI |
-| Dostęp per projekt i Docker Demo | [PR #235](https://github.com/zio-wi-pb-mc/pb-science-office/pull/235): dwa konta A/B, F3/F4 HTML/JSON przy `DEBUG=False` — pozytywne testy **na gałęzi** i studencki APPROVE | Studencki merge i niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) |
-| Trwały model projektów | [PR #237](https://github.com/zio-wi-pb-mc/pb-science-office/pull/237), model PostgreSQL i testy PASS na gałęzi | Niezależne review aktualnego HEAD, rebase po #235 |
-| Tworzenie/edycja | [PR #236](https://github.com/zio-wi-pb-mc/pb-science-office/pull/236), zintegrowane testy na PostgreSQL 328 PASS/2 SKIP, próba Demo HTTP PASS według PR | Aktualizacja i review po #237, dopiero potem merge |
-| E — uprawnienia | [PR #240](https://github.com/zio-wi-pb-mc/pb-science-office/pull/240) nowy; #174 historyczny Draft | Nie scalać osobnej migracji `ProjectAssignment`; uzgodnić jeden kontrakt z #235 |
-| F01 | Ręczny odbiór PostgreSQL w [PR #239](https://github.com/zio-wi-pb-mc/pb-science-office/pull/239): **PASS** logowanie/zapis/odczyt/404 cudzej fiszki, ale lokalnie flaky test (1 failed/240 passed/2 skipped) | Review raportu, osobna poprawka niestabilnego testu |
-| Finanse | [#214](https://github.com/zio-wi-pb-mc/pb-science-office/issues/214) — [PR #248](https://github.com/zio-wi-pb-mc/pb-science-office/pull/248) Draft, CI PASS na gałęzi #237; brak integracji z dev | Review, próby na #236 i integracja po #237; kwoty F4 na dev nadal syntetyczne |
-| Importer | [#216](https://github.com/zio-wi-pb-mc/pb-science-office/issues/216): dry-run/validacja w `dev` | Podłączenie do kanonicznego `Project`, bez drugiego modelu |
-| Role PostgreSQL | [PR #247](https://github.com/zio-wi-pb-mc/pb-science-office/pull/247) — konflikt, CI FAIL (4/5 jobów) | C: naprawa inicjalizacji, Compose, Demo i backup/restore; nie blokuje pierwszego Demo |
-| Staging | Administrator zaproponował VM i reverse proxy; serwer jeszcze niedostępny | C: konfiguracja #217 |
-| SAML2 | [#249](https://github.com/zio-wi-pb-mc/pb-science-office/issues/249) — nowe zadanie E/C | Test lokalny, metadane i integracja z uczelnianym IdP |
-| Backup/doctor | PR #232 i #234 scalone; #230 i #196 nadal otwarte | Niezależna praktyczna próba |
-| F02 | B przydzieliło [#241–#245](https://github.com/zio-wi-pb-mc/pb-science-office/issues/241) | Potwierdzić priorytet biznesowy, nie blokować pierwszego Demo |
-
-**Stan demonstratora na 25.11: NO-GO do ogłoszenia pełnej gotowości na `dev`.** Po scaleniu krytycznych PR przez studentów i niezależnym PASS #246 można zorganizować **ograniczony pokaz** na danych syntetycznych. Finanse, importer i raporty nie są jeszcze gotowe do odbioru. Wydania `dev → main` wyłącznie prowadzący.
+**13 otwartych PR-ów:** #174, #239, #240, #247, #248, #250, #251, #252, #257, #259, #261, #262, #263. [Lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 ## Aktywność studentów — 10–18 listopada
 
@@ -51,7 +35,7 @@ A i D mogą już przygotowywać przyrosty na uzgodnionym HEAD #237, C rozpoczą�
 
 ## Contribution Leaderboard — rozliczenie 30.11
 
-Zaktualizowana punktacja z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86), obejmująca zatwierdzony stan z 03.11 i **nowo zaksięgowane +25 pkt**. Punkty za ukończone prace przypisujemy studentom niezależnie od tego, że prowadzący wykonał za nich wcześniejsze merge. PR scalony nie gwarantuje punktów przy niespełnionych pozostałych warunkach.
+Zaktualizowana punktacja z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86), obejmująca rozliczenia +25 pkt (18.11) i +21 pkt (30.11). Punkty za ukończone prace przypisujemy studentom niezależnie od tego, że prowadzący wykonał za nich wcześniejsze merge. PR scalony nie gwarantuje punktów przy niespełnionych pozostałych warunkach.
 
 ### Ranking indywidualny — 30.11.2026
 
@@ -144,7 +128,7 @@ Stan 18.11 jest punktem wyjścia. Kolumny przyrostu dotyczą rozliczenia 30.11.
 ## Miejsca pracy
 
 - [GitHub Project](https://github.com/orgs/zio-wi-pb-mc/projects/1/views/1) — aktualne przydziały i statusy.
-- [Otwarte PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls) — stan 25.11: #174 (Draft), #235, #236, #237, #239, #240, #247, #248.
+- [Otwarte PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls) — aktualny stan na GitHubie.
 - [Issues](https://github.com/zio-wi-pb-mc/pb-science-office/issues) — zadania i kryteria odbioru.
 - [Bank propozycji](17-bank-zadan-mvp.md) — pomysły dla osób bez własnego zadania.
 - [Roadmapa](21-roadmap-3-tygodnie.md) — cele na najbliższe tygodnie.
