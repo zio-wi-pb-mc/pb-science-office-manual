@@ -1,22 +1,25 @@
 # Plan dostawy ZIO — do 31 stycznia 2027
 
-**Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Każdy zespół może wybierać własne zadania lub wspierać inne zespoły; roadmapa pokazuje najbardziej potrzebne kierunki pracy.
+**Cel: wdrożony, przetestowany i odebrany system.**
 
-**Stan planu: 25.11.2026 (zaktualizowany checkpoint Demo).** Prace trwają na [`dev`](https://github.com/zio-wi-pb-mc/pb-science-office/tree/dev); do wydania w `main` decyduje prowadzący. Zapisane Issues pokazują możliwości realizacji, a nie przymusowy przydział.
+**Stan 30.11.2026:** `dev` = `aa93c8f8`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/45660791018). Studenci zintegrowali [#235](https://github.com/zio-wi-pb-mc/pb-science-office/pull/235), [#237](https://github.com/zio-wi-pb-mc/pb-science-office/pull/237) i [#236](https://github.com/zio-wi-pb-mc/pb-science-office/pull/236). Niezależny odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) jeszcze trwa (brak raportu końcowego).
 
-## Najbliższa bramka: ograniczony pokaz Działowi Nauki
+## Najbliższe dni i kolejny tydzień
 
-Na 25.11 `dev` nadal wskazuje `e8d94872`, a kod nowego dostępu/CRUD jest w otwartych PR-ach [#235](https://github.com/zio-wi-pb-mc/pb-science-office/pull/235) → [#237](https://github.com/zio-wi-pb-mc/pb-science-office/pull/237) → [#236](https://github.com/zio-wi-pb-mc/pb-science-office/pull/236). **Merge do `dev` wykonują sami studenci** po review i CI. E [#240](https://github.com/zio-wi-pb-mc/pb-science-office/pull/240) musi uzgodnić jeden wspólny model przypisań z F, aby uniknąć dwóch migracji tej samej funkcji. C [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) sprawdzi dwa konta, odmowy cudzych HTML/JSON/budżetów, zapis i ponowny odczyt projektu w Docker Demo `DEBUG=False`, dostarczając **GO/NO-GO**.
+| Zespół | Najbliższe dni | Następny etap |
+|---|---|---|
+| A | [#248](https://github.com/zio-wi-pb-mc/pb-science-office/pull/248) rozwiązać konflikt, review; następnie [#250](https://github.com/zio-wi-pb-mc/pb-science-office/pull/250) → [#251](https://github.com/zio-wi-pb-mc/pb-science-office/pull/251) → [#252](https://github.com/zio-wi-pb-mc/pb-science-office/pull/252) | Odbiór finansów i saldo, raporty [#215](https://github.com/zio-wi-pb-mc/pb-science-office/issues/215) |
+| B | F02: [#261](https://github.com/zio-wi-pb-mc/pb-science-office/pull/261) → [#262](https://github.com/zio-wi-pb-mc/pb-science-office/pull/262) → [#263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263); #263 przenieść z main, ograniczyć diff | Testy #244/#245, odbiór obu formularzy |
+| C | [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) odbiór na dev; [#239](https://github.com/zio-wi-pb-mc/pb-science-office/pull/239) raport F01; [#230](https://github.com/zio-wi-pb-mc/pb-science-office/issues/230) niezależny backup/restore | Staging #217 po udostępnieniu VM; naprawa [#247](https://github.com/zio-wi-pb-mc/pb-science-office/pull/247) i wsparcie SAML2 |
+| D | [#259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) review adaptera, uzgodnić tożsamość w różnych latach | Próbny import zanonimizowanego dumpa poza repo; finanse po #248–252 |
+| E | #240 ograniczyć do brakujących poprawek na dev; #120/#181 kontrakt ról | [#249](https://github.com/zio-wi-pb-mc/pb-science-office/issues/249) lokalny test SAML2 i metadane; uprawnienia operatora i finansów |
+| F | #254 usunięcie fallbacku, [#257](https://github.com/zio-wi-pb-mc/pb-science-office/pull/257) konflikt/CI, #256 wydziały | Odbiór #221, wsparcie integracji A/D, poprawki po #246 |
 
-Pokaz **przełom listopada i grudnia** jest warunkowy, wyłącznie na syntetycznych danych i służy uzgodnieniu zakresu z pracownikami Działu Nauki. Nie deklarować gotowych finansów, migracji legacy ani raportów. F01 ma ręczny PASS w [PR #239](https://github.com/zio-wi-pb-mc/pb-science-office/pull/239), ale lokalnie wykryto niestabilny test timestampów. Zadania F02 [#241–#245](https://github.com/zio-wi-pb-mc/pb-science-office/issues/241) są przydzielone; **priorytet biznesowy tego formularza nie został jeszcze zatwierdzony**.
+Prace zależne przygotowujemy równolegle. Studenci scalają własne PR-y po review i zielonym CI. Wydanie do main wykonuje prowadzący.
 
-## Praca równoległa
+## Pokaz i serwer testowy
 
-A i D mogą już przygotowywać przyrosty na uzgodnionym HEAD #237, C rozpocząć próbny odbiór zintegrowanej gałęzi #236, a B pomóc w niezależnym review formularzy CRUD. Zależne PR-y oznaczamy jako Draft z podanym SHA bazowym; po integracji aktualizujemy je do `dev` i ponawiamy CI. Końcowy odbiór dotyczy zintegrowanego `dev`. Zachowujemy właścicieli zadań i indywidualne rozliczenie wkładu. C równolegle przygotowuje wspólne środowisko testowe (#217); dostępność serwera uczelni pozostaje do uzgodnienia.
-
-## Ustalenia z administratorem
-
-Staging: proponowany adres `nauka.pb.edu.pl/test/`, konfiguracja i dostępność VM do uzgodnienia (#217). Logowanie SAML2: [#249](https://github.com/zio-wi-pb-mc/pb-science-office/issues/249). Migrację próbną wykonujemy na zanonimizowanym dumpie po sprawdzeniu anonimizacji i warunków dostępu; publiczny pokaz pozostaje na danych syntetycznych.
+Najpierw #246 na zintegrowanym dev: dwa konta, CRUD, F01 i kontrola dostępu. Staging i SAML2 rozwijamy równolegle. Proponowany adres `nauka.pb.edu.pl/test/`, dostępność VM do potwierdzenia. Pokaz na danych syntetycznych; dump legacy wyłącznie w izolowanym środowisku po sprawdzeniu anonimizacji.
 
 ## Etapy prac i kryteria odbioru
 
