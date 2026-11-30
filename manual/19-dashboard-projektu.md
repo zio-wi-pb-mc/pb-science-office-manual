@@ -7,7 +7,7 @@
 | Obszar | Stan |
 |---|---|
 | Projekty i dostęp | #235/#237/#236 scalone, CI dev PASS; #221 i #246 oczekują odbioru |
-| Finanse | #248–252 otwarte, CI PASS na gałęziach; #248 konflikt, brak w dev |
+| Finanse | #248–252 otwarte, CI PASS na gałęziach; #248 obecnie mergeable, wymaga review i sprawdzenia integracji; brak w dev |
 | Import | #259 otwarty, CI PASS, adapter do ORM; import finansów jeszcze poza zakresem |
 | F02 | #261–263 otwarte; #263 błędna baza main i szeroki diff |
 | F01 | #239 poprawiony raport, APPROVE; #253 osobno |
