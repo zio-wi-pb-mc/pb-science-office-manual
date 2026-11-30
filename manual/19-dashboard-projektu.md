@@ -2,7 +2,7 @@
 
 **Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Każdy zespół może wybierać własne zadania lub wspierać inne zespoły; roadmapa pokazuje najbardziej potrzebne kierunki pracy.
 
-**Stan techniczny sprawdzony 25.11.2026: `dev` nadal `e8d94872` ([ostatni CI PASS z 18.11](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/44258929850)); kluczowe PR-y są na gałęziach, nie na `dev`.** Leaderboard: audyt 18.11, z punktem wyjścia w zatwierdzonym snapshotcie z 03.11, zgodnie z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86).
+**Stan techniczny sprawdzony 25.11.2026: `dev` nadal `e8d94872` ([ostatni CI PASS z 18.11](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/44258929850)); kluczowe PR-y są na gałęziach, nie na `dev`.** Leaderboard: audyt 30.11, z punktem wyjścia w zatwierdzonym snapshotcie z 03.11, zgodnie z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86).
 
 ## Zasady współpracy między zespołami
 
@@ -49,34 +49,34 @@ A i D mogą już przygotowywać przyrosty na uzgodnionym HEAD #237, C rozpoczą�
 
 **Jak to czytać:** tabela obejmuje wszystkie 16 merge z 10–18 listopada. Punkty są teraz rozliczane indywidualnie według tabeli poniżej, a nie automatycznie według liczby merge. Największe wdrożeniowe przyspieszenie nastąpiło w B i D. Zespół E ma ważne zadanie w toku, ale brak scalenia nie dowodzi braku pracy. Liczba PR nie zastępuje oceny działania produktu.
 
-## Contribution Leaderboard — rozliczenie 18.11
+## Contribution Leaderboard — rozliczenie 30.11
 
 Zaktualizowana punktacja z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86), obejmująca zatwierdzony stan z 03.11 i **nowo zaksięgowane +25 pkt**. Punkty za ukończone prace przypisujemy studentom niezależnie od tego, że prowadzący wykonał za nich wcześniejsze merge. PR scalony nie gwarantuje punktów przy niespełnionych pozostałych warunkach.
 
-### Ranking indywidualny — audyt 18.11.2026
+### Ranking indywidualny — 30.11.2026
 
-Zastosowano zasady S=2, M=5, L=8; poniższy przyrost nie zawiera niedokończonych Issues. Kolumny `Nowe taski` i `Nowe review` pokazują **wyłącznie przyrost rozliczony w tym audycie**, nie pełną historię aktywności.
+Stan 18.11 jest punktem wyjścia. Kolumny przyrostu dotyczą rozliczenia 30.11.
 
-| # | Student | GitHub | Zespół | Stan 03.11 | Nowe taski | Nowe review | Razem |
+| # | Student | GitHub | Zespół | Stan 18.11 | Nowe taski | Nowe review | Razem |
 |---:|---|---|:---:|---:|---:|---:|---:|
-| 1 | Weronika Sosnowska | @wersosn | C | 22 | +2 | — | **24** |
+| 1 | Weronika Sosnowska | @wersosn | C | 24 | — | +1 | **25** |
+| 2 | Mykola Nishchymnyi | @kolyasiquez | C | 16 | +5 | — | **21** |
 | 2 | Nazar Hrinchenko | @Grinnazar | C | 21 | — | — | **21** |
-| 3 | Vladislav Matveev | @Leucist | C | 19 | — | — | **19** |
-| 4 | Mykola Nishchymnyi | @kolyasiquez | C | 16 | — | — | **16** |
-| 5 | Daniel Perkowski | @dperkowski | A | 14 | — | +1 | **15** |
-| 5 | Maciej Sawicki | @Maciek-Sawicki | C | 15 | — | — | **15** |
-| 7 | Jakub Mirończuk | @mielonxd | A | 9 | — | — | **9** |
-| 7 | Klaudia Natalia Klim | @Hackeristi | B | 8 | — | +1 | **9** |
-| 7 | Patrycja Choćko | @patrycjachocko | B | 6 | +2 | +1 | **9** |
-| 10 | Karina Chilkiewicz | @karichil | B | 6 | +2 | — | **8** |
-| 11 | Aleksandra Masiejczyk | @Olinda-M | A | 0 | +7 | — | **7** |
-| 12 | Bartłomiej Karanowski | @Zapsiu | B | 6 | — | — | **6** |
-| 12 | Paweł Kozikowski | @Pawelkoz201 | F | 3 | +2 | +1 | **6** |
-| 14 | Gabriel Chomiczewski | @Camed | B | 2 | +2 | +1 | **5** |
-| 15 | Jakub Pawlak | @NacomiTagiera | F | 2 | — | — | **2** |
-| 15 | Łukasz Bondar | @lukaszbondar1 | F | 1 | — | +1 | **2** |
-| 15 | Miłosz Dubowski | @Orangunio | D | 2 | — | — | **2** |
-| 15 | Patryk Bura | @Patryk-Bura | F | 0 | — | +2 | **2** |
+| 4 | Vladislav Matveev | @Leucist | C | 19 | — | — | **19** |
+| 5 | Daniel Perkowski | @dperkowski | A | 15 | — | +1 | **16** |
+| 6 | Maciej Sawicki | @Maciek-Sawicki | C | 15 | — | — | **15** |
+| 7 | Paweł Kozikowski | @Pawelkoz201 | F | 6 | +5 | — | **11** |
+| 8 | Jakub Mirończuk | @mielonxd | A | 9 | — | — | **9** |
+| 8 | Klaudia Natalia Klim | @Hackeristi | B | 9 | — | — | **9** |
+| 8 | Łukasz Bondar | @lukaszbondar1 | F | 2 | +5 | +2 | **9** |
+| 8 | Patrycja Choćko | @patrycjachocko | B | 9 | — | — | **9** |
+| 12 | Aleksandra Masiejczyk | @Olinda-M | A | 7 | — | +1 | **8** |
+| 12 | Karina Chilkiewicz | @karichil | B | 8 | — | — | **8** |
+| 14 | Bartłomiej Karanowski | @Zapsiu | B | 6 | — | — | **6** |
+| 15 | Gabriel Chomiczewski | @Camed | B | 5 | — | — | **5** |
+| 16 | Patryk Bura | @Patryk-Bura | F | 2 | — | +1 | **3** |
+| 17 | Jakub Pawlak | @NacomiTagiera | F | 2 | — | — | **2** |
+| 17 | Miłosz Dubowski | @Orangunio | D | 2 | — | — | **2** |
 | 19 | Tomasz Sidoruk | @TS40 | D | 1 | — | — | **1** |
 | 20 | Cezary Babik | @CzaroAmaro | E | 0 | — | — | **0** |
 | 20 | Emilia Drewnowska | @Emili-d | E | 0 | — | — | **0** |
@@ -86,14 +86,28 @@ Zastosowano zasady S=2, M=5, L=8; poniższy przyrost nie zawiera niedokończonyc
 
 | # | Zespół | Suma | Aktywni | Punkty / osobę |
 |---:|:---:|---:|---:|---:|
-| 1 | C | **95** | 5 | 19.00 |
+| 1 | C | **101** | 5 | 20.20 |
 | 2 | B | **37** | 5 | 7.40 |
-| 3 | A | **31** | 3 | 10.33 |
-| 4 | F | **12** | 4 | 3.00 |
+| 3 | A | **33** | 3 | 11.00 |
+| 4 | F | **25** | 4 | 6.25 |
 | 5 | D | **3** | 2 | 1.50 |
 | 6 | E | **0** | 3 | 0.00 |
 
-### Nowo przyznane punkty
+### Rozliczenie 30.11.2026 — +21 pkt
+
+| Student | Przyrost | Podstawa |
+|---|---:|---|
+| @Pawelkoz201 | +5 | #219 / PR #235 (M, zamknięte Issue) |
+| @lukaszbondar1 | +7 | #220 / PR #237 (M); review #235 i #236 (po 1 pkt, jedna recenzja na PR) |
+| @kolyasiquez | +5 | #196 / PR #234 (M), niezależny odbiór #260 i zamknięcie #196 |
+| @Patryk-Bura | +1 | review #237 |
+| @dperkowski | +1 | review #237 |
+| @wersosn | +1 | review #232 z 26.11 |
+| @Olinda-M | +1 | merytoryczny niezależny odbiór #234 w #196/#260; rozliczony jako review, bez drugiego punktowania #260 jako tasku bez PR |
+
+**15 pkt za zadania + 6 pkt za recenzje.** #221 / #236 (M=5) czeka na domknięcie Issue i potwierdzenie kontraktu operatora. #230 (L=8) ma już peer review, ale nadal oczekuje na niezależny raport backup/restore. #214 i #216 pozostają otwarte. Nie rozliczamy jeszcze niescalonych prac.
+
+### Historyczne rozliczenie 18.11
 
 | Student | Przyrost | Podstawa |
 |---|---:|---|
@@ -118,8 +132,8 @@ Zastosowano zasady S=2, M=5, L=8; poniższy przyrost nie zawiera niedokończonyc
 | #201 / #229 | @Zapsiu | Zamknięte, ale review nie odnosi się merytorycznie do testów — potrzebna konkretna ocena kodu |
 | #227 / #228 | @wersosn | Zamknięte, brak studenckiego peer review — wystarczy niezależna rzeczowa recenzja |
 | #167 / #185 | @dperkowski | Zamknięte, zbyt ogólne peer review — potrzebna konkretna ocena dokumentacji |
-| #230 / #232 | @Maciek-Sawicki | **L=8 zatwierdzone przez prowadzącego (jawny wyjątek terminowy)**; Issue otwarte: niezależny odbiór backup/restore i peer review |
-| #196 / #234 | @kolyasiquez | **M zatwierdzone przez leada**; Issue otwarte: niezależna próba narzędzia i peer review |
+| #230 / #232 | @Maciek-Sawicki | **L=8 zatwierdzone przez prowadzącego (jawny wyjątek terminowy)**; Issue otwarte: niezależny raport backup/restore; peer review wykonane 26.11 |
+| #196 / #234 | @kolyasiquez | Rozliczono 30.11: M=5 po niezależnym odbiorze #260 |
 | #204 / #218 | @dperkowski | PR scalony, ale Issue pozostaje otwarte; po odbiorze zadania zweryfikować punkty |
 | #124 / #225 | @TS40 | Issue otwarte; brak peer review, sprawdzić zakres odbioru i formalną kategorię L |
 | #216 / #226 | @TS40 | Pierwszy etap importera; Issue pozostaje otwarte, brak peer review, dalszy zakres ORM |
