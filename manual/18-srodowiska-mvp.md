@@ -9,7 +9,7 @@
 | Środowisko | Sposób pracy | Aktualny status |
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
-| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Dostęp F3/F4 i CRUD zintegrowany w dev 9fe7513; niezależny test #246 jeszcze nie zakończony |
+| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Dostęp F3/F4 i CRUD zintegrowany w dev ce2a3290; niezależny test #246 jeszcze nie zakończony |
 | **Shared Staging** | Procedura w `docs/shared-staging.md` | Dokumentacja jest; brak potwierdzonego wdrożenia i odbioru na serwerze uczelni |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga ustalenia hostingu i dostępów przed styczniem |
 
@@ -33,7 +33,7 @@ GIT_SHA=$(git rev-parse --short HEAD) docker compose -f compose.yaml -f compose.
 
 Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłącznie w dozwolonym środowisku i wymaga `TEST_USER_PASSWORD` ustawionego poza repozytorium.
 
-Po integracji #269 w Demo należy wykonać `seed_demo_projects` przed seedem kont i przypisań. Na bieżącym `dev` #246 można wykonać już teraz; końcowy test powtórzyć po integracji.
+#269 jest na dev. W Demo wykonaj `seed_demo_projects`, następnie seed kont i przypisań według DOCKER.md. Odbiór #246 wykonaj teraz na aktualnym dev.
 
 **Sprawdzaj pełny scenariusz:**
 
@@ -44,15 +44,15 @@ Po integracji #269 w Demo należy wykonać `seed_demo_projects` przed seedem kon
 5. Wylogowanie i powtórna próba wejścia.
 6. F01: nowa fiszka, zapis do bazy, ponowny odczyt, odmowa cudzej fiszki.
 
-Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46701466947) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Ich brak to zadania P0: [#173](https://github.com/zio-wi-pb-mc/pb-science-office/issues/173), [#219](https://github.com/zio-wi-pb-mc/pb-science-office/issues/219), [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
+Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46715476453) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
 
 ## Przygotowanie Shared Staging
 
-C przygotowuje konfigurację w ramach #217 na podstawie `docs/shared-staging.md`. Administrator zaproponował VM z Ubuntu i adres `nauka.pb.edu.pl/test/` za reverse proxy. Wersja systemu, adres i dostęp SSH/HTTPS do potwierdzenia. Sprawdzić prefiks URL, static, cookies i przekierowania. Izolowana baza, dane syntetyczne, sekrety poza repozytorium, ograniczony SSH, backup i rollback. Przed udostępnieniem sprawdzić działanie widoków i uprawnień przy `DEBUG=False`; konfiguracja `APP_ENV=staging` wymaga osobnej weryfikacji. Lokalny test #246 na zintegrowanym dev przeprowadzić niezależnie od VM.
+C przygotowuje konfigurację w ramach #217 na podstawie `docs/shared-staging.md`. Administrator zaproponował VM z Ubuntu i reverse proxy. Preferujemy odrębny host testowy (np. nauka-test.pb.edu.pl); ostateczny adres, wersja systemu i dostęp do potwierdzenia. Podścieżka /test/ na produkcyjnym hoście nie izoluje originów. Sprawdzić TLS, static, cookies i przekierowania. Izolowana baza, dane syntetyczne, sekrety poza repozytorium, ograniczony SSH, backup i rollback. Przed udostępnieniem sprawdzić działanie widoków i uprawnień przy `DEBUG=False`; konfiguracja `APP_ENV=staging` wymaga osobnej weryfikacji. Lokalny test #246 na zintegrowanym dev przeprowadzić niezależnie od VM.
 
 ## Lokalna próba reverse proxy
 
-[#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) — @kolyasiquez: sprawdzić prefiks /test/, static, logowanie i przekierowania, cookies i CSRF. Nie czekać na VM. Uzgodnić adresy ACS z #249; docelowa konfiguracja HTTPS z administratorem.
+[#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) — @kolyasiquez: sprawdzić reverse proxy i HTTPS na oddzielnym hoście, static, logowanie, przekierowania, cookies i CSRF. Nie czekać na VM; prace nad prefiksem /test/ wstrzymać do decyzji o adresie. Uzgodnić adresy ACS z #249; docelowa konfiguracja HTTPS z administratorem.
 
 ## Logowanie uczelniane
 
