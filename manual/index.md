@@ -8,7 +8,7 @@
 
 - C: odbiór Docker Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na aktualnym dev, przed pokazem pracownikom.
 - A/F: zintegrować finanse #248–#252; wdrożyć uzgodniony przez A/F słownik wydziałów [#256](https://github.com/zio-wi-pb-mc/pb-science-office/issues/256); D potwierdza mapowanie historyczne. Wyszukiwanie #257 ma zielone CI, czeka na review.
-- B: dokończyć F02; E/F: dostęp i przypisania #270/#271, SAML2 #249. D: #259/#265, migracja próbna.
+- B: #261 zaakceptowany, zintegrować F02. E: minimalny dostęp #173 odebrany; kolejne prace #270/#271 i SAML2 #249. D: #259/#265, migracja próbna.
 - Serwer: preferowany oddzielny host testowy, adres do uzgodnienia z administratorem. Pierwszy pokaz na danych syntetycznych.
 
 **[Sprawdź swoje zadanie i plan pracy →](16-propozycje-zadan-po-audycie.md)**
