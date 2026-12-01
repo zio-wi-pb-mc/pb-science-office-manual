@@ -7,11 +7,11 @@
 | Obszar | Stan |
 |---|---|
 | Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
-| Finanse | #248–252 otwarte; #248 konflikt po #269, dalsze PR-y zależne. |
+| Finanse | #248–252 otwarte; #248 konflikt po #269 oraz poprawka formularza po review Jakuba; dalsze PR-y zależne. |
 | Wydziały | #256: A/F uzgodniły model i FK; M zatwierdzone. D potwierdza mapowanie wydzial.id_w. |
 | Import | #259 bez konfliktu w ostatnim sprawdzeniu; klucz z rokiem uzgodniony z F, wymaga kontroli danych. |
-| F02 | #261/#262/#263 CI PASS; #268 konflikt po aktualizacji #262. |
-| Dostęp | #270 i #271 wymagają aktualizacji po #269; #272 scalony. #173: do odbioru minimalnego zakresu i peer review. |
+| F02 | #261 APPROVE, #262/#263 CI PASS; #268 konflikt po aktualizacji #262. |
+| Dostęp | #173 odebrany i rozliczony po niezależnym review #272. #270/#271 oczekują aktualizacji; #120 i SAML2 nadal otwarte. |
 | F01 | #239: poprawki po review i konflikt; #253 osobno. |
 | Wyszukiwanie i eksport | #257 aktualny HEAD CI PASS, bez konfliktu, oczekuje review. Wspólny filtr ORM dla CSV #215. |
 | PostgreSQL | #247 konflikt i CI FAIL; oddzielna usługa migrate już w PR. |
@@ -24,13 +24,13 @@
 
 ## Contribution Leaderboard — 01.12
 
-**207 pkt**. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
+**210 pkt**. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
 
-### Ranking indywidualny — aktualizacja 01.12.2026
+### Ranking indywidualny — aktualizacja 01.12.2026 (II)
 
-Stan 30.11 jest punktem wyjścia. Kolumny przyrostu dotyczą wyłącznie rozliczenia 01.12.
+Stan 01.12 (I) jest punktem wyjścia. Kolumny przyrostu dotyczą uzupełnienia rozliczenia.
 
-| # | Student | GitHub | Zespół | Stan 30.11 | Nowe taski | Nowe review | Razem |
+| # | Student | GitHub | Zespół | Stan 01.12 (I) | Nowe taski | Nowe review | Razem |
 |---:|---|---|:---:|---:|---:|---:|---:|
 | 1 | Weronika Sosnowska | @wersosn | C | 25 | — | — | **25** |
 | 2 | Mykola Nishchymnyi | @kolyasiquez | C | 21 | — | — | **21** |
@@ -38,22 +38,22 @@ Stan 30.11 jest punktem wyjścia. Kolumny przyrostu dotyczą wyłącznie rozlicz
 | 4 | Vladislav Matveev | @Leucist | C | 19 | — | — | **19** |
 | 5 | Daniel Perkowski | @dperkowski | A | 16 | — | — | **16** |
 | 6 | Maciej Sawicki | @Maciek-Sawicki | C | 15 | — | — | **15** |
-| 7 | Paweł Kozikowski | @Pawelkoz201 | F | 11 | +2 | — | **13** |
+| 7 | Paweł Kozikowski | @Pawelkoz201 | F | 13 | — | +1 | **14** |
 | 8 | Jakub Mirończuk | @mielonxd | A | 9 | — | — | **9** |
 | 8 | Klaudia Natalia Klim | @Hackeristi | B | 9 | — | — | **9** |
 | 8 | Łukasz Bondar | @lukaszbondar1 | F | 9 | — | — | **9** |
 | 8 | Patrycja Choćko | @patrycjachocko | B | 9 | — | — | **9** |
 | 12 | Aleksandra Masiejczyk | @Olinda-M | A | 8 | — | — | **8** |
 | 12 | Karina Chilkiewicz | @karichil | B | 8 | — | — | **8** |
-| 12 | Patryk Bura | @Patryk-Bura | F | 3 | +5 | — | **8** |
+| 12 | Patryk Bura | @Patryk-Bura | F | 8 | — | — | **8** |
 | 15 | Bartłomiej Karanowski | @Zapsiu | B | 6 | — | — | **6** |
 | 16 | Gabriel Chomiczewski | @Camed | B | 5 | — | — | **5** |
-| 17 | Jakub Pawlak | @NacomiTagiera | F | 2 | — | +1 | **3** |
+| 17 | Jakub Pawlak | @NacomiTagiera | F | 3 | — | — | **3** |
+| 18 | Cezary Babik | @CzaroAmaro | E | 0 | +2 | — | **2** |
 | 18 | Miłosz Dubowski | @Orangunio | D | 2 | — | — | **2** |
-| 19 | Tomasz Sidoruk | @TS40 | D | 1 | — | — | **1** |
-| 20 | Cezary Babik | @CzaroAmaro | E | 0 | — | — | **0** |
-| 20 | Emilia Drewnowska | @Emili-d | E | 0 | — | — | **0** |
-| 20 | Michał Borawski | @michalborawski | E | 0 | — | — | **0** |
+| 20 | Tomasz Sidoruk | @TS40 | D | 1 | — | — | **1** |
+| 21 | Emilia Drewnowska | @Emili-d | E | 0 | — | — | **0** |
+| 21 | Michał Borawski | @michalborawski | E | 0 | — | — | **0** |
 
 ### Ranking zespołów — po rozliczeniu
 
@@ -61,10 +61,19 @@ Stan 30.11 jest punktem wyjścia. Kolumny przyrostu dotyczą wyłącznie rozlicz
 |---:|:---:|---:|---:|---:|
 | 1 | C | **101** | 5 | 20.20 |
 | 2 | B | **37** | 5 | 7.40 |
-| 3 | A | **33** | 3 | 11.00 |
-| 4 | F | **33** | 4 | 8.25 |
+| 3 | F | **34** | 4 | 8.50 |
+| 4 | A | **33** | 3 | 11.00 |
 | 5 | D | **3** | 2 | 1.50 |
-| 6 | E | **0** | 3 | 0.00 |
+| 6 | E | **2** | 3 | 0.67 |
+
+### Uzupełnienie rozliczenia 01.12.2026 — +3 pkt
+
+| Student | Przyrost | Podstawa |
+|---|---:|---|
+| @CzaroAmaro | +2 | #173 / #272, scalony przyrost E, zamknięte Issue i niezależne review; S domyślnie (brak potwierdzenia zatwierdzenia M przed merge) |
+| @Pawelkoz201 | +1 | [Niezależne review #272](https://github.com/zio-wi-pb-mc/pb-science-office/pull/272#issuecomment-7320860761), 60 PASS na PostgreSQL |
+
+**Łącznie 210 pkt; +11 pkt w obu rozliczeniach 01.12.** Wcześniejsze punkty bez zmian.
 
 ### Rozliczenie 01.12.2026 — +8 pkt
 
@@ -74,7 +83,7 @@ Stan 30.11 jest punktem wyjścia. Kolumny przyrostu dotyczą wyłącznie rozlicz
 | @Pawelkoz201 | +2 | #254 / #269, zamknięte Issue, niezależny odbiór i CI PASS; S domyślnie, brak zatwierdzenia M przed merge |
 | @NacomiTagiera | +1 | Merytoryczne review i niezależna próba Demo #269 (01.12) |
 
-**7 pkt za zadania + 1 pkt za review. Razem 207 pkt.** Nie odejmujemy wcześniej przyznanych punktów. E/#272 oczekuje na niezależne review i odbiór #173. #230 oczekuje na raport odtworzenia. Pozostałe zaległości rozliczamy według dowodów, nie liczby PR-ów.
+**7 pkt za zadania + 1 pkt za review. Razem 207 pkt.** Nie odejmujemy wcześniej przyznanych punktów. E/#272 został odebrany w uzupełnieniu rozliczenia 01.12. #230 oczekuje na raport odtworzenia. Pozostałe zaległości rozliczamy według dowodów, nie liczby PR-ów.
 
 ### Rozliczenie 30.11.2026 — +21 pkt
 
@@ -116,7 +125,6 @@ Stan 30.11 jest punktem wyjścia. Kolumny przyrostu dotyczą wyłącznie rozlicz
 | #227 / #228 | @wersosn | Zamknięte, brak studenckiego peer review — wystarczy niezależna rzeczowa recenzja |
 | #167 / #185 | @dperkowski | Zamknięte, zbyt ogólne peer review — potrzebna konkretna ocena dokumentacji |
 | #230 / #232 | @Maciek-Sawicki | **L=8 zatwierdzone przez prowadzącego (jawny wyjątek terminowy)**; Issue otwarte: niezależny raport backup/restore; peer review wykonane 26.11 |
-| #173 / #272 | @CzaroAmaro | Scalony przyrost testów; niezależne peer review i odbiór #173 do zakończenia |
 | #204 / #218 | @dperkowski | PR scalony, ale Issue pozostaje otwarte; po odbiorze zadania zweryfikować punkty |
 | #124 / #225 | @TS40 | Issue otwarte; brak peer review, sprawdzić zakres odbioru i formalną kategorię L |
 | #216 / #226 | @TS40 | Pierwszy etap importera; Issue pozostaje otwarte, brak peer review, dalszy zakres ORM |
