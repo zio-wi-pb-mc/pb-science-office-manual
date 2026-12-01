@@ -1,22 +1,31 @@
 # Dashboard projektu i leaderboard
 
-**Stan 30.11.2026:** `dev` = `aa93c8f8`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/45660791018). Studenci zintegrowali [#235](https://github.com/zio-wi-pb-mc/pb-science-office/pull/235), [#237](https://github.com/zio-wi-pb-mc/pb-science-office/pull/237) i [#236](https://github.com/zio-wi-pb-mc/pb-science-office/pull/236). Niezależny odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) jeszcze trwa (brak raportu końcowego).
+**Stan 01.12.2026:** `dev` = `9fe7513`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46701466947). Studenci zintegrowali [#235](https://github.com/zio-wi-pb-mc/pb-science-office/pull/235), [#237](https://github.com/zio-wi-pb-mc/pb-science-office/pull/237) i [#236](https://github.com/zio-wi-pb-mc/pb-science-office/pull/236). Niezależny odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) jeszcze trwa (brak raportu końcowego).
 
 ## Aktualny stan produktu
 
 | Obszar | Stan |
 |---|---|
-| Projekty i dostęp | #235/#237/#236 scalone, CI dev PASS; #221 i #246 oczekują odbioru |
-| Finanse | #248–252 otwarte, CI PASS na gałęziach; #248 obecnie mergeable, wymaga review i sprawdzenia integracji; brak w dev |
-| Import | #259 otwarty, CI PASS, adapter do ORM; import finansów jeszcze poza zakresem |
-| F02 | #261–263 otwarte; #263 błędna baza main i szeroki diff |
+| Projekty i dostęp | #235/#237/#236/#272 scalone, CI dev PASS; #269 ma APPROVE; #221 i #246 oczekują odbioru |
+| Finanse | #248–252 otwarte, CI PASS na gałęziach; #248 mergeable, review i uzgodnienie z #269; brak w dev |
+| Import | #259 otwarty, CI PASS na gałęzi, konflikt z dev; import finansów jeszcze poza zakresem |
+| F02 | #261–263 i #268 otwarte; #263 już do dev, konflikty #261/#263; #268 CI PASS |
+| Uprawnienia i przypisania | #272 scalony, #174/#240 zamknięte; #270 i #271 CI PASS, oczekują review |
 | F01 | #239 poprawiony raport, APPROVE; #253 osobno |
 | Role PostgreSQL | #247 konflikt i CI FAIL |
 | F3 wyszukiwanie | #257 konflikt, brak CI aktualnego HEAD |
 | Staging i SAML2 | #217 i #249, serwer jeszcze niepotwierdzony |
 | Backup/doctor | #230 czeka na niezależny raport; #196 odebrano i zamknięto |
 
-**13 otwartych PR-ów:** #174, #239, #240, #247, #248, #250, #251, #252, #257, #259, #261, #262, #263. [Lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**15 otwartych PR-ów:** #239, #247, #248, #250, #251, #252, #257, #259, #261, #262, #263, #268, #269, #270, #271. [Lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+
+## Priorytety integracji — 1 grudnia
+
+- [#272](https://github.com/zio-wi-pb-mc/pb-science-office/pull/272) jest na `dev`: dodatkowe testy dostępu dwóch kont; #174 i #240 zamknięte jako zastąpione.
+- F: [#269](https://github.com/zio-wi-pb-mc/pb-science-office/pull/269) ma CI PASS i niezależne APPROVE. Po integracji jawny seed projektów, następnie seed kont. Uzgodnić kolejność z finansami #248 oraz wyszukiwaniem #257.
+- B: #261 → #262 → #263, testy [#268](https://github.com/zio-wi-pb-mc/pb-science-office/pull/268) i #245 równolegle. #261/#263 wymagają aktualizacji względem `dev`.
+- E/F: [#270](https://github.com/zio-wi-pb-mc/pb-science-office/pull/270) scenariusze dostępu, [#271](https://github.com/zio-wi-pb-mc/pb-science-office/pull/271) panel przypisań — review i integracja po #269.
+- C: #246 wykonać już na bieżącym `dev`, powtórzyć po #269. Nie czekać na finanse, SAML2 ani VM.
 
 ## Nowe przydziały — 30 listopada
 
@@ -41,7 +50,7 @@
 | **C — 4 PR** | Weronika Sosnowska [#207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207), [#228](https://github.com/zio-wi-pb-mc/pb-science-office/pull/228); Maciej Sawicki [#232](https://github.com/zio-wi-pb-mc/pb-science-office/pull/232); Mykola Nishchymnyi [#234](https://github.com/zio-wi-pb-mc/pb-science-office/pull/234) | Konta demo, wymagania odbioru, backup/restore i doctor.py |
 | **D — 2 PR** | Tomasz Sidoruk [PR #225](https://github.com/zio-wi-pb-mc/pb-science-office/pull/225), [PR #226](https://github.com/zio-wi-pb-mc/pb-science-office/pull/226) | Plan zgodności i pierwszy importer |
 | **F — 1 PR** | Paweł Kozikowski [PR #211](https://github.com/zio-wi-pb-mc/pb-science-office/pull/211) | Mobilny widok F3 |
-| **E — bez nowego merge** | [PR #174](https://github.com/zio-wi-pb-mc/pb-science-office/pull/174) pozostaje Draft | Otwarta krytyczna praca nad uprawnieniami |
+| **E — bez nowego merge** | [PR #174](https://github.com/zio-wi-pb-mc/pb-science-office/pull/174) był wówczas Draftem | Otwarta krytyczna praca nad uprawnieniami |
 
 **Jak to czytać:** tabela obejmuje wszystkie 16 merge z 10–18 listopada. Punkty są teraz rozliczane indywidualnie według tabeli poniżej, a nie automatycznie według liczby merge. Największe wdrożeniowe przyspieszenie nastąpiło w B i D. Zespół E ma ważne zadanie w toku, ale brak scalenia nie dowodzi braku pracy. Liczba PR nie zastępuje oceny działania produktu.
 
