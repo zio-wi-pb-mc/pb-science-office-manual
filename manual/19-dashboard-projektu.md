@@ -8,11 +8,12 @@
 |---|---|
 | Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
 | Finanse | #248–252 otwarte; #248 konflikt po #269, dalsze PR-y zależne. |
+| Wydziały | #256: A/F uzgodniły model i FK; M zatwierdzone. D potwierdza mapowanie wydzial.id_w. |
 | Import | #259 bez konfliktu w ostatnim sprawdzeniu; klucz z rokiem uzgodniony z F, wymaga kontroli danych. |
 | F02 | #261/#262/#263 CI PASS; #268 konflikt po aktualizacji #262. |
-| Dostęp | #270 i #271 wymagają aktualizacji po #269; #272 scalony, czeka na peer review. |
+| Dostęp | #270 i #271 wymagają aktualizacji po #269; #272 scalony. #173: do odbioru minimalnego zakresu i peer review. |
 | F01 | #239: poprawki po review i konflikt; #253 osobno. |
-| Wyszukiwanie | #257 aktualny HEAD CI PASS, bez konfliktu, oczekuje review. |
+| Wyszukiwanie i eksport | #257 aktualny HEAD CI PASS, bez konfliktu, oczekuje review. Wspólny filtr ORM dla CSV #215. |
 | PostgreSQL | #247 konflikt i CI FAIL; oddzielna usługa migrate już w PR. |
 | Staging, SAML2 | #217/#249/#266; VM i adres niepotwierdzone. |
 | Backup/restore | #230: skrypty i CI działają, brak niezależnego raportu. |
