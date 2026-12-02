@@ -1,36 +1,36 @@
 # Dashboard projektu i leaderboard
 
-**Stan 01.12.2026:** `dev` = `ce2a3290`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46715476453). Projekty są odczytywane z PostgreSQL, bez automatycznego fallbacku (#269). CRUD i testy dwóch kont są na dev. Odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) pozostaje do wykonania.
+**Stan 02.12.2026:** `dev` = `28ab093b`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46757280971). Model F02 (#261) oraz wyszukiwanie i paginacja (#257) są już na dev. Odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) pozostaje do wykonania.
 
 ## Stan produktu
 
 | Obszar | Stan |
 |---|---|
 | Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
-| Finanse | #248–252 otwarte; #248 konflikt po #269 oraz poprawka formularza po review Jakuba; dalsze PR-y zależne. |
+| Finanse | #248: poprawki wykonane, dwa APPROVE, CI PASS; integracja przez autora po sprawdzeniu dev. Następnie #250–252. |
 | Wydziały | #256: A/F uzgodniły model i FK; M zatwierdzone. D potwierdza mapowanie wydzial.id_w. |
 | Import | #259 bez konfliktu w ostatnim sprawdzeniu; klucz z rokiem uzgodniony z F, wymaga kontroli danych. |
-| F02 | #261 APPROVE, #262/#263 CI PASS; #268 konflikt po aktualizacji #262. |
-| Dostęp | #173 odebrany i rozliczony po niezależnym review #272. #270/#271 oczekują aktualizacji; #120 i SAML2 nadal otwarte. |
-| F01 | #239: poprawki po review i konflikt; #253 osobno. |
-| Wyszukiwanie i eksport | #257 aktualny HEAD CI PASS, bez konfliktu, oczekuje review. Wspólny filtr ORM dla CSV #215. |
+| F02 | #261 scalony. #262: niespójność due_date model/migracja 0002; #263/#268 po poprawkach. |
+| Dostęp | #173 odebrany, #271 poprawiony po review (CI PASS), #270 i #239 bez konfliktu; #120/SAML2 otwarte. |
+| F01 | #239 bez konfliktu, poprawki po review; #253 osobno. |
+| Wyszukiwanie i eksport | #257 scalony po poprawkach i niezależnym review. Wspólny filtr ORM dostępny dla CSV #215. |
 | PostgreSQL | #247 konflikt i CI FAIL; oddzielna usługa migrate już w PR. |
 | Staging, SAML2 | #217/#249/#266; VM i adres niepotwierdzone. |
 | Backup/restore | #230: skrypty i CI działają, brak niezależnego raportu. |
 
-**14 otwartych PR-ów:** #239, #247, #248, #250, #251, #252, #257, #259, #261, #262, #263, #268, #270, #271. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**12 otwartych PR-ów:** #239, #247, #248, #250, #251, #252, #259, #262, #263, #268, #270, #271. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 [Zadania i wykonawcy](16-propozycje-zadan-po-audycie.md)
 
-## Contribution Leaderboard — 01.12
+## Contribution Leaderboard — 02.12
 
-**210 pkt**. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
+**219 pkt**. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
 
-### Ranking indywidualny — aktualizacja 01.12.2026 (II)
+### Ranking indywidualny — aktualizacja 02.12.2026
 
-Stan 01.12 (I) jest punktem wyjścia. Kolumny przyrostu dotyczą uzupełnienia rozliczenia.
+Stan 01.12 jest punktem wyjścia. Kolumny przyrostu dotyczą rozliczenia 02.12.
 
-| # | Student | GitHub | Zespół | Stan 01.12 (I) | Nowe taski | Nowe review | Razem |
+| # | Student | GitHub | Zespół | Stan 01.12 | Nowe taski | Nowe review | Razem |
 |---:|---|---|:---:|---:|---:|---:|---:|
 | 1 | Weronika Sosnowska | @wersosn | C | 25 | — | — | **25** |
 | 2 | Mykola Nishchymnyi | @kolyasiquez | C | 21 | — | — | **21** |
@@ -38,18 +38,18 @@ Stan 01.12 (I) jest punktem wyjścia. Kolumny przyrostu dotyczą uzupełnienia r
 | 4 | Vladislav Matveev | @Leucist | C | 19 | — | — | **19** |
 | 5 | Daniel Perkowski | @dperkowski | A | 16 | — | — | **16** |
 | 6 | Maciej Sawicki | @Maciek-Sawicki | C | 15 | — | — | **15** |
-| 7 | Paweł Kozikowski | @Pawelkoz201 | F | 13 | — | +1 | **14** |
-| 8 | Jakub Mirończuk | @mielonxd | A | 9 | — | — | **9** |
-| 8 | Klaudia Natalia Klim | @Hackeristi | B | 9 | — | — | **9** |
-| 8 | Łukasz Bondar | @lukaszbondar1 | F | 9 | — | — | **9** |
-| 8 | Patrycja Choćko | @patrycjachocko | B | 9 | — | — | **9** |
+| 6 | Paweł Kozikowski | @Pawelkoz201 | F | 14 | — | +1 | **15** |
+| 8 | Łukasz Bondar | @lukaszbondar1 | F | 9 | +5 | — | **14** |
+| 9 | Klaudia Natalia Klim | @Hackeristi | B | 9 | — | +1 | **10** |
+| 10 | Jakub Mirończuk | @mielonxd | A | 9 | — | — | **9** |
+| 10 | Patrycja Choćko | @patrycjachocko | B | 9 | — | — | **9** |
 | 12 | Aleksandra Masiejczyk | @Olinda-M | A | 8 | — | — | **8** |
 | 12 | Karina Chilkiewicz | @karichil | B | 8 | — | — | **8** |
 | 12 | Patryk Bura | @Patryk-Bura | F | 8 | — | — | **8** |
-| 15 | Bartłomiej Karanowski | @Zapsiu | B | 6 | — | — | **6** |
-| 16 | Gabriel Chomiczewski | @Camed | B | 5 | — | — | **5** |
+| 15 | Gabriel Chomiczewski | @Camed | B | 5 | +2 | — | **7** |
+| 16 | Bartłomiej Karanowski | @Zapsiu | B | 6 | — | — | **6** |
 | 17 | Jakub Pawlak | @NacomiTagiera | F | 3 | — | — | **3** |
-| 18 | Cezary Babik | @CzaroAmaro | E | 0 | +2 | — | **2** |
+| 18 | Cezary Babik | @CzaroAmaro | E | 2 | — | — | **2** |
 | 18 | Miłosz Dubowski | @Orangunio | D | 2 | — | — | **2** |
 | 20 | Tomasz Sidoruk | @TS40 | D | 1 | — | — | **1** |
 | 21 | Emilia Drewnowska | @Emili-d | E | 0 | — | — | **0** |
@@ -60,11 +60,22 @@ Stan 01.12 (I) jest punktem wyjścia. Kolumny przyrostu dotyczą uzupełnienia r
 | # | Zespół | Suma | Aktywni | Punkty / osobę |
 |---:|:---:|---:|---:|---:|
 | 1 | C | **101** | 5 | 20.20 |
-| 2 | B | **37** | 5 | 7.40 |
-| 3 | F | **34** | 4 | 8.50 |
+| 2 | F | **40** | 4 | 10.00 |
+| 3 | B | **40** | 5 | 8.00 |
 | 4 | A | **33** | 3 | 11.00 |
 | 5 | D | **3** | 2 | 1.50 |
 | 6 | E | **2** | 3 | 0.67 |
+
+### Rozliczenie 02.12.2026 — +9 pkt
+
+| Student | Przyrost | Podstawa |
+|---|---:|---|
+| @Camed | +2 | #241 / #261, zamknięte Issue, CI PASS, peer review; S domyślnie, brak zatwierdzenia M przed merge |
+| @lukaszbondar1 | +5 | #255 / #257, zatwierdzone M, zamknięte Issue, poprawki po review i studencki merge |
+| @Hackeristi | +1 | Merytoryczne review modelu i migracji #261 |
+| @Pawelkoz201 | +1 | Review i re-review #257, dwa potwierdzone błędy i testy regresji (jeden punkt za PR) |
+
+**Łącznie 219 pkt; +7 za zadania, +2 za review.** Wcześniejsze punkty bez zmian.
 
 ### Uzupełnienie rozliczenia 01.12.2026 — +3 pkt
 
