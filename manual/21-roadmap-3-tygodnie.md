@@ -1,6 +1,6 @@
 # Roadmapa zespołów A–F
 
-Stan: 1 grudnia. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
+Stan: 2 grudnia. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
 
 ## Bramki terminowe
 
