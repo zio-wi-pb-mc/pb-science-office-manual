@@ -2,16 +2,16 @@
 
 **Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Aktualne przydziały i zakresy: [Co robić teraz](16-propozycje-zadan-po-audycie.md).
 
-**Stan zweryfikowany: 02.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
+**Stan zweryfikowany: 07.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
 
 ## Co istnieje
 
 | Środowisko | Sposób pracy | Aktualny status |
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
-| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Dostęp F3/F4, CRUD, wyszukiwanie i podstawy finansów na dev cbb89a82; niezależny test #246 jeszcze nie zakończony |
-| **Shared Staging** | Procedura w `docs/shared-staging.md` | Dokumentacja jest; brak potwierdzonego wdrożenia i odbioru na serwerze uczelni |
-| **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga ustalenia hostingu i dostępów przed styczniem |
+| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev 9338bed8; #246 do odbioru |
+| **Shared Staging** | Procedura w `docs/shared-staging.md` | VM i HTTPS udostępnione; instalacja aplikacji i odbiór przed nami |
+| **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
 ## Local Dev
 
@@ -44,15 +44,18 @@ Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłączni
 5. Wylogowanie i powtórna próba wejścia.
 6. F01: nowa fiszka, zapis do bazy, ponowny odczyt, odmowa cudzej fiszki.
 
-Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46867241625) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
+Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/47677698559) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
 
-## Przygotowanie Shared Staging
+## Shared Staging — VM udostępniona 07.12
 
-C przygotowuje konfigurację w ramach #217 na podstawie `docs/shared-staging.md`. Administrator zaproponował VM z Ubuntu i reverse proxy. Preferujemy odrębny host testowy (np. nauka-test.pb.edu.pl); ostateczny adres, wersja systemu i dostęp do potwierdzenia. Podścieżka /test/ na produkcyjnym hoście nie izoluje originów. Sprawdzić TLS, static, cookies i przekierowania. Izolowana baza, dane syntetyczne, sekrety poza repozytorium, ograniczony SSH, backup i rollback. Przed udostępnieniem sprawdzić działanie widoków i uprawnień przy `DEBUG=False`; konfiguracja `APP_ENV=staging` wymaga osobnej weryfikacji. Lokalny test #246 na zintegrowanym dev przeprowadzić niezależnie od VM.
+Zespół C: #217/#266. Prowadzący przekazuje dostęp osobom wdrażającym. Pozostali testują przez przeglądarkę. Nie publikujemy danych logowania.
 
-## Lokalna próba reverse proxy
+1. Sprawdzić VM, Docker/Compose i uzgodnić port backendu oraz obsługę prefiksu /test/ z administratorem.
+2. Wdrożyć znany SHA dev według docs/shared-staging.md, DEBUG=False, odrębna baza i wyłącznie dane syntetyczne. Sekrety poza GitHubem, bez publicznych portów bazy/backendu.
+3. Sprawdzić HTTPS, prefiks, static, cookies, CSRF, przekierowania i health; nie zmieniać starej aplikacji ani uczelnianego proxy bez uzgodnienia.
+4. #246: niezależny odbiór na stagingu i GO/NO-GO do pokazu. Zabezpieczyć backup/restore i rollback.
 
-[#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) — @kolyasiquez: sprawdzić reverse proxy i HTTPS na oddzielnym hoście, static, logowanie, przekierowania, cookies i CSRF. Nie czekać na VM; prace nad prefiksem /test/ wstrzymać do decyzji o adresie. Uzgodnić adresy ACS z #249; docelowa konfiguracja HTTPS z administratorem.
+Podścieżka /test/ nie zapewnia izolacji originów przeglądarki. Do czasu odbioru bezpieczeństwa i uzgodnienia izolacji z administratorem tylko konta testowe, bez logowania uczelnianego i danych rzeczywistych.
 
 ## Logowanie uczelniane
 
