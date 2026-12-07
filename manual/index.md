@@ -2,14 +2,14 @@
 
 **Cel: działający, odebrany system dla Działu Nauki do 31 stycznia 2027.**
 
-**Stan 02.12.2026:** `dev` = `cbb89a82`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46867241625). Model F02 (#261), wyszukiwanie i paginacja (#257) oraz podstawowe operacje finansowe (#248) są na dev. Odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) pozostaje do wykonania.
+**Stan 07.12.2026:** `dev` = `9338bed8`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/47677698559). Finanse #248–252, wydziały #273, panel przypisań #271 i CSV listy projektów #274 są zintegrowane. VM testowa jest udostępniona; aplikację trzeba jeszcze wdrożyć i odebrać (#217/#246).
 
 ## Teraz najważniejsze
 
-- C: odbiór Docker Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na aktualnym dev, przed pokazem pracownikom.
-- A/F: #248 scalony; teraz #250 (korekty), [#273](https://github.com/zio-wi-pb-mc/pb-science-office/pull/273) (wydziały, aktualizacja po #248), następnie #251 (rezerwy) i #252 (interfejs finansów). D potwierdza mapowanie historyczne wydziałów. Wyszukiwanie #257 jest na dev; A może już korzystać ze wspólnego filtra w eksporcie #215.
-- B: #261 scalony; poprawić spójność modelu i migracji w #262, następnie widoki/testy F02. E: minimalny dostęp #173 odebrany; kolejne prace #270/#271 i SAML2 #249. D: #259/#265, migracja próbna.
-- Serwer: preferowany oddzielny host testowy, adres do uzgodnienia z administratorem. Pierwszy pokaz na danych syntetycznych.
+- C: uruchomić aplikację na VM (#217/#266). Dostęp SSH uzgodnić z prowadzącym. Nazar: niezależny odbiór #246, lokalnie i na serwerze. Wyłącznie dane syntetyczne.
+- A: odebrać zintegrowane finanse (#264/#214), sprawdzić kwoty i raporty. CSV listy projektów jest na dev (#274).
+- B: domknąć F02 (#262/#263/#268, testy #245). D: #259/#265, próbna migracja poza stagingiem.
+- E/F: scenariusze #270, role #120 i SAML2 #249. Panel przypisań #271 jest na dev; integrację uczelnianego logowania uzgodnić przed użyciem kont rzeczywistych.
 
 **[Sprawdź swoje zadanie i plan pracy →](16-propozycje-zadan-po-audycie.md)**
 
