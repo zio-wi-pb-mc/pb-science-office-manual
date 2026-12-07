@@ -1,13 +1,13 @@
 # Roadmapa zespołów A–F
 
-Stan: 2 grudnia. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
+Stan: 7 grudnia. VM testowa jest dostępna. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
 
 ## Bramki terminowe
 
 | Orientacyjnie | Rezultat |
 |---|---|
-| Najbliższe dni | #246 PASS na aktualnym dev; pokaz Działowi Nauki i potwierdzenie zakresu |
-| Pierwsza połowa grudnia | Finanse, F02, wyszukiwanie, przypisania: integracja i testy; #256 wspólny słownik; staging/SAML2 w uzgodnieniu |
+| Najbliższe dni | Wdrożenie na VM #217/#266, #246 PASS na stagingu; pokaz Działowi Nauki i potwierdzenie zakresu |
+| Pierwsza połowa grudnia | Odbiór finansów, domknięcie F02, importer, raporty i przygotowanie SAML2 |
 | Przed świętami | Podstawowy importer i CSV, uzgodnione operacje finansowe na dev; próba migracji w izolacji |
 | Początek stycznia | Kontrola migracji, SAML2, role PostgreSQL i odtwarzanie; środowisko UAT |
 | Około 15.01 | Zamknięcie uzgodnionego zakresu funkcji |
