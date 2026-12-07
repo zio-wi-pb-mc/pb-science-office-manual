@@ -1,30 +1,30 @@
 # Dashboard projektu i leaderboard
 
-**Stan 02.12.2026:** `dev` = `cbb89a82`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/46867241625). Model F02 (#261), wyszukiwanie i paginacja (#257) oraz podstawowe operacje finansowe (#248) są na dev. Odbiór Demo [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) pozostaje do wykonania.
+**Stan 07.12.2026:** `dev` = `9338bed8`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/47677698559). Finanse #248–252, wydziały #273, panel przypisań #271 i CSV listy projektów #274 są zintegrowane. VM testowa jest udostępniona; aplikację trzeba jeszcze wdrożyć i odebrać (#217/#246).
 
 ## Stan produktu
 
 | Obszar | Stan |
 |---|---|
 | Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
-| Finanse | #248 scalony przez autora, CI dev PASS. #250 do review, #251/#252 zależne; pełny odbiór #214 jeszcze przed nami. |
-| Wydziały | #273: CI PASS na gałęzi, konflikt po #248. Review, testy z rzeczywistymi zapisami finansowymi; D potwierdza mapowanie wydzial.id_w. |
-| Import | #259 bez konfliktu w ostatnim sprawdzeniu; klucz z rokiem uzgodniony z F, wymaga kontroli danych. |
-| F02 | #261 scalony. #262: niespójność due_date model/migracja 0002; #263/#268 po poprawkach. |
-| Dostęp | #173 odebrany, #271 poprawiony po review (CI PASS), #270 i #239 bez konfliktu; #120/SAML2 otwarte. |
-| F01 | #239 bez konfliktu, poprawki po review; #253 osobno. |
-| Wyszukiwanie i eksport | #257 scalony po poprawkach i niezależnym review. Wspólny filtr ORM dostępny dla CSV #215. |
-| PostgreSQL | #247 konflikt i CI FAIL; oddzielna usługa migrate już w PR. |
-| Staging, SAML2 | #217/#249/#266; VM i adres niepotwierdzone. |
+| Finanse | #248–252 scalone; odbiór #214/#264 jeszcze przed nami. |
+| Wydziały | #273 scalony; D potwierdza mapowanie wydzial.id_w. |
+| Import | #259 otwarty; kontrola danych w #265. |
+| F02 | #261 scalony; #262/#263/#268 otwarte. |
+| Dostęp | #173 odebrany, #271 scalony; #270/#120/SAML2 otwarte. |
+| F01 | #239 scalony, #238 zamknięte; #253 osobno. |
+| Wyszukiwanie i eksport | #257 i #274 scalone; dalsze raporty kwot #215. |
+| PostgreSQL | #247 nadal otwarty; rozdzielenie ról wymaga odbioru. |
+| Staging, SAML2 | VM i HTTPS udostępnione 07.12; #217/#266 wdrożenie, #246 odbiór. SAML2 #249 odrębnie. |
 | Backup/restore | #230: skrypty i CI działają, brak niezależnego raportu. |
 
-**12 otwartych PR-ów:** #239, #247, #250, #251, #252, #259, #262, #263, #268, #270, #271, #273. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**6 otwartych PR-ów:** #247, #259, #262, #263, #268, #270. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 [Zadania i wykonawcy](16-propozycje-zadan-po-audycie.md)
 
 ## Contribution Leaderboard — 02.12
 
-**221 pkt**. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
+**221 pkt — ostatnie rozliczenie 02.12.** Nowsze scalenia oczekują na rozliczenie. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
 
 ### Ranking indywidualny — aktualizacja 02.12.2026 (II)
 
