@@ -10,7 +10,7 @@
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
 | **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev 9338bed8; #246 do odbioru |
-| **Shared Staging** | Procedura w `docs/shared-staging.md` | VM i HTTPS udostępnione; instalacja aplikacji i odbiór przed nami |
+| **Shared Staging** | Procedura w `docs/shared-staging.md` | VM, Docker i katalog projektu przygotowane; konfiguracja Rootless Docker, wdrożenie i odbiór przed nami |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
 ## Local Dev
@@ -46,16 +46,47 @@ Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłączni
 
 Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/47677698559) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
 
-## Shared Staging — VM udostępniona 07.12
+## Shared Staging — serwer testowy uczelni
 
-Zespół C: #217/#266. Prowadzący przekazuje dostęp osobom wdrażającym. Pozostali testują przez przeglądarkę. Nie publikujemy danych logowania.
+VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Aplikacja nie została jeszcze odebrana.
 
-1. Sprawdzić VM, Docker/Compose i uzgodnić port backendu oraz obsługę prefiksu /test/ z administratorem.
-2. Wdrożyć znany SHA dev według docs/shared-staging.md, DEBUG=False, odrębna baza i wyłącznie dane syntetyczne. Sekrety poza GitHubem, bez publicznych portów bazy/backendu.
-3. Sprawdzić HTTPS, prefiks, static, cookies, CSRF, przekierowania i health; nie zmieniać starej aplikacji ani uczelnianego proxy bez uzgodnienia.
-4. #246: niezależny odbiór na stagingu i GO/NO-GO do pokazu. Zabezpieczyć backup/restore i rollback.
+| Parametr | Wartość |
+|---|---|
+| Adres WWW | [https://nauka.pb.edu.pl/test/](https://nauka.pb.edu.pl/test/) |
+| Host SSH | `nauka.pb.edu.pl` |
+| Port SSH | `2` |
+| System | Ubuntu 26.04.1 LTS |
+| RAM / swap | 3,3 GiB / 2 GiB |
+| Dysk | ok. 48 GB wolnego miejsca w momencie przygotowania |
+| Katalog projektu | `/opt/pb-science-office` |
+| Docker | zainstalowany; Rootless Docker do konfiguracji przez studentów |
 
-Podścieżka /test/ nie zapewnia izolacji originów przeglądarki. Do czasu odbioru bezpieczeństwa i uzgodnienia izolacji z administratorem tylko konta testowe, bez logowania uczelnianego i danych rzeczywistych.
+Hasło otrzymali przede wszystkim liderzy zespołów A–F i wyznaczeni wykonawcy. Login i hasło przekazuje prowadzący prywatnie (USOS). Szczegóły połączenia dla członków projektu: [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217). Nie publikujcie haseł ani nie przekazujcie ich innym bez uzgodnienia z prowadzącym. Nie zmieniajcie samodzielnie hasła wspólnego konta. Prowadzący ma sudo; jeżeli potrzebne są dodatkowe pakiety lub zmiany systemowe, zgłoście je.
+
+### Pierwsze uruchomienie Rootless Docker
+
+Po zalogowaniu na konto wdrożeniowe (bez sudo):
+
+```bash
+/usr/share/docker.io/contrib/dockerd-rootless-setuptool.sh install
+systemctl --user status docker --no-pager
+docker info
+docker compose version
+cd /opt/pb-science-office
+````
+
+Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker info` potwierdźcie tryb rootless. Jeśli polecenie lub usługa nie działa, przekażcie konkretny błąd prowadzącemu; nie przełączajcie się na systemowego Dockera i nie zmieniajcie zabezpieczeń systemowych.
+
+### Wdrożenie i odbiór
+
+1. @Leucist i @kolyasiquez koordynują wspólną instalację w #217/#266. Nie uruchamiajcie konkurencyjnych instancji bez uzgodnienia. Sklonujcie prywatne repo z bezpiecznym dostępem (nie zapisujcie osobistych tokenów ani kluczy w miejscu współdzielonym).
+2. Uzgodnijcie port backendu i obsługę prefiksu /test/ z administratorem; port SSH nie jest portem aplikacji. Wdrożenie na znanym SHA dev, zgodnie z docs/shared-staging.md, DEBUG=False, odrębna baza, syntetyczny seed. Bez publikowania portu PostgreSQL na zewnątrz.
+3. Sprawdźcie HTTPS, static, formularze i CSRF, odrębne nazwy cookies, przekierowania, health i wersję. Nie zmieniajcie starej aplikacji ani uczelnianego proxy bez uzgodnienia.
+4. #246: niezależny odbiór na serwerze, zapis SHA i PASS/FAIL, GO/NO-GO do pokazu. Backup/restore i rollback.
+
+### Dane testowe
+
+Pierwszy pokaz na danych syntetycznych. Zespół D może wykorzystać udostępnioną zanonimizowaną kopię danych historycznych do prób migracji w odrębnej, niepublicznej bazie po sprawdzeniu anonimowości i uzgodnieniu z prowadzącym. Nie publikować dumpa ani pojedynczych rekordów na GitHubie. Podścieżka /test/ nie zapewnia izolacji originów przeglądarki; przed użyciem kont uczelnianych lub innych danych wymagany jest odbiór bezpieczeństwa i uzgodnienie z administratorem.
 
 ## Logowanie uczelniane
 
