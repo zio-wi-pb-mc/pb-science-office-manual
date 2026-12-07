@@ -2,6 +2,10 @@
 
 **Cel: wdrożony, przetestowany i odebrany system w uzgodnionym zakresie.**
 
+## Pierwsze wdrożenie testowe
+
+VM i HTTPS dostępne od 07.12. Zespół C wdraża aktualne dev (#217/#266), następnie #246 potwierdza gotowość do pokazu na danych syntetycznych. Przed kontami uczelnianymi lub rzeczywistymi danymi uzgodnić izolację i odbiór bezpieczeństwa.
+
 ## Decyzje z Działem Nauki
 
 Po pierwszym pokazie ustalamy wymagane formularze, zasady rezerw i narzutów, format raportów, zakres migracji historycznej i osoby do testów użytkownika. Nie zakładamy automatycznego wyłączenia starej aplikacji; ewentualny okres przejściowy wymaga uzgodnienia. Nie dodajemy kolejnych formularzy przed potwierdzeniem potrzeb.
