@@ -1,5 +1,27 @@
 # Audyt legacy → Django: zakres odtworzenia i luki
 
+## Aktualizacja 08.12.2026 — stan bieżący
+
+`dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Poniższe przyrosty zmieniają część ocen z listopada; nie są pełnym ponownym audytem L01–L27 ani odbiorem użytkowym.
+
+| Obszar | Co już jest na dev | Co pozostaje |
+|---|---|---|
+| L01/L16/L17/L18 — dostęp | #235/#236/#272/#271/#281: przypisania, CRUD operatora, odmowy HTML/JSON/CSV i finansów, test cofnięcia dostępu | Szersze role #120, SAML2 #249, odbiór #246 |
+| L02–L06 — projekty | #237/#236/#269/#273: ORM, CRUD, jawny seed, słownik wydziałów | Mapowanie źródłowe #216/#265; filtr wydziału #282 jeszcze otwarty |
+| L07–L13/L26 — finanse | #248–252: trwały plan, rezerwacje, wydatki, rozliczenia, storno, korekty, rezerwy i UI | Niezależny odbiór #214/#264, zgodność reguł i kwot, trwały import finansów |
+| L22–L24 — raporty | #257/#274: wyszukiwanie, filtry i CSV listy dostępnych projektów | Raporty kwot #215; #282 filtr wydziału w review |
+| L25 — migracja | #226: walidacja i dry-run; #259 dodaje adapter ORM na otwartym PR | Niezależna próba #265, mapowanie wydziałów, trwałe finanse |
+| L27 — środowisko | #235/#269: Demo przy DEBUG=False i jawny seed; VM i Docker przygotowane | Wdrożenie i odbiór #217/#266/#246; #247 i #280 nadal otwarte |
+| Nowe formularze | F01 #222–224/#239; F02 model, formularz i testy #261/#262/#268 | Widoki #263, odbiór #245, test F01 #253 |
+
+Funkcje historyczne takie jak kontynuacja pracy, delegacje, konferencje i szersze raporty wymagają potwierdzenia aktualnego pokrycia i zakresu z Działem Nauki. Aktualne zadania: [Co robić teraz](16-propozycje-zadan-po-audycie.md), status: [Dashboard](19-dashboard-projektu.md).
+
+---
+
+## Archiwum audytu listopadowego
+
+Poniższe oceny dotyczą wskazanych dat i commitów; nie są aktualnym statusem projektu.
+
 ## Aktualizacja stanu po merge 16.11.2026
 
 **Sprawdzony `dev`: `167722fa`.** Poprzednia macierz L01–L27 pozostaje analizą bazową z 10 listopada; poniżej znajdują się potwierdzone zmiany w kodzie, nie automatyczna zmiana oceny całego legacy.

@@ -2,15 +2,15 @@
 
 **Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Aktualne przydziały i zakresy: [Co robić teraz](16-propozycje-zadan-po-audycie.md).
 
-**Stan zweryfikowany: 07.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
+**Stan zweryfikowany: 08.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
 
 ## Co istnieje
 
 | Środowisko | Sposób pracy | Aktualny status |
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
-| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev 9338bed8; #246 do odbioru |
-| **Shared Staging** | Procedura w `docs/shared-staging.md` | VM, Docker i katalog projektu przygotowane; konfiguracja Rootless Docker, wdrożenie i odbiór przed nami |
+| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev a039c8d; #246 do odbioru |
+| **Shared Staging** | Procedura w `docs/shared-staging.md` | VM, Docker i katalog projektu przygotowane; konfiguracja Rootless Docker, wdrożenie i odbiór przed nami (#266/#246) |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
 ## Local Dev
@@ -44,7 +44,7 @@ Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłączni
 5. Wylogowanie i powtórna próba wejścia.
 6. F01: nowa fiszka, zapis do bazy, ponowny odczyt, odmowa cudzej fiszki.
 
-Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/47677698559) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
+Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
 
 ## Shared Staging — serwer testowy uczelni
 
@@ -73,7 +73,7 @@ systemctl --user status docker --no-pager
 docker info
 docker compose version
 cd /opt/pb-science-office
-````
+```
 
 Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker info` potwierdźcie tryb rootless. Jeśli polecenie lub usługa nie działa, przekażcie konkretny błąd prowadzącemu; nie przełączajcie się na systemowego Dockera i nie zmieniajcie zabezpieczeń systemowych.
 
@@ -87,6 +87,10 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 ### Dane testowe
 
 Pierwszy pokaz na danych syntetycznych. Zespół D może wykorzystać udostępnioną zanonimizowaną kopię danych historycznych do prób migracji w odrębnej, niepublicznej bazie po sprawdzeniu anonimowości i uzgodnieniu z prowadzącym. Nie publikować dumpa ani pojedynczych rekordów na GitHubie. Podścieżka /test/ nie zapewnia izolacji originów przeglądarki; przed użyciem kont uczelnianych lub innych danych wymagany jest odbiór bezpieczeństwa i uzgodnienie z administratorem.
+
+## Backup/restore i role bazy
+
+#280/#279: niezależny raport backup/restore na gałęzi, do uzupełnienia o liczby rekordów i odczyt danych aplikacji; #230 jeszcze otwarte. #247: rozdzielenie ról PostgreSQL, CI PASS, konflikt z dev; przed użyciem istniejących danych sprawdzić bezpieczną aktualizację wolumenu i odbiór. Nie kasować bazy w celu rozwiązania problemu inicjalizacji ról.
 
 ## Logowanie uczelniane
 

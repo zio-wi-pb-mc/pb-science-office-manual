@@ -1,6 +1,6 @@
 # Dashboard projektu i leaderboard
 
-**Stan 07.12.2026:** `dev` = `9338bed8`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/47677698559). Finanse #248–252, wydziały #273, panel przypisań #271 i CSV listy projektów #274 są zintegrowane. VM, Docker i katalog projektu przygotowane; aplikację trzeba jeszcze wdrożyć i odebrać (#217/#246).
+**Stan 08.12.2026:** `dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Na dev: finanse #248–252, wydziały #273, przypisania #271, CSV #274, formularz i testy F02 #262/#268 oraz scenariusze i test cofnięcia dostępu #270/#281. VM, Docker i katalog projektu gotowe; wdrożenie i odbiór #217/#246 nadal niepotwierdzone.
 
 ## Stan produktu
 
@@ -8,23 +8,23 @@
 |---|---|
 | Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
 | Finanse | #248–252 scalone; odbiór #214/#264 jeszcze przed nami. |
-| Wydziały | #273 scalony; D potwierdza mapowanie wydzial.id_w. |
+| Wydziały | #273 scalony; filtr wydziału #282 otwarty (CI PASS); D potwierdza mapowanie wydzial.id_w. |
 | Import | #259: poprawiona reguła roku, CI PASS, niezależny odbiór #265; finanse jeszcze nie są trwale importowane. |
-| F02 | #262: model i migracja spójne, CI PASS; po peer review #263/#268. |
-| Dostęp | #271 scalony i rozliczony; #270 aktualizacja scenariuszy, #120/SAML2 otwarte. |
+| F02 | #262/#268 scalone; #263 konflikt, CI PASS, odbiór #245. #242/#244 nadal otwarte. |
+| Dostęp | #271/#270/#281 na dev; test cofnięcia dostępu do CSV i finansów; #181 nadal otwarte, #120/SAML2 w toku. |
 | F01 | #239 scalony, #238 zamknięte; #253 osobno. |
 | Wyszukiwanie i eksport | #257 i #274 scalone; dalsze raporty kwot #215. |
-| PostgreSQL | #247 konflikt, CI FAIL; potwierdzony brak dwóch plików SQL na gałęzi. |
+| PostgreSQL | #247: oba pliki SQL dodane, CI PASS, konflikt z dev; sprawdzić aktualizację istniejącej bazy. |
 | Staging, SAML2 | VM, Docker i katalog gotowe; Rootless Docker do konfiguracji przez studentów. #217/#266, #246 odbiór. |
-| Backup/restore | #230: skrypty i CI działają, brak niezależnego raportu. |
+| Backup/restore | #280/#279: raport niezależnej próby, CI PASS; konflikt, uzupełnić liczby i odczyt danych aplikacji. #230 czeka na odbiór. |
 
-**6 otwartych PR-ów:** #247, #259, #262, #263, #268, #270. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**5 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #282. Konflikty: #247, #263, #280. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 [Zadania i wykonawcy](16-propozycje-zadan-po-audycie.md)
 
 ## Contribution Leaderboard — 07.12
 
-**236 pkt**. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
+**236 pkt** (ostatnie rozliczenie 07.12, bez zmian). #262/#268/#270 scalone, ale powiązane Issues nadal otwarte; #281/#278 wymaga weryfikacji merytorycznego review. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
 
 ### Ranking indywidualny — aktualizacja 07.12.2026
 
