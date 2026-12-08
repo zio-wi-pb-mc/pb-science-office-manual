@@ -1,6 +1,6 @@
 # Dashboard projektu i leaderboard
 
-**Stan 08.12.2026:** `dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Na dev: finanse #248–252, wydziały #273, przypisania #271, CSV #274, formularz i testy F02 #262/#268 oraz scenariusze i test cofnięcia dostępu #270/#281. VM, Docker i katalog projektu gotowe; wdrożenie i odbiór #217/#246 nadal niepotwierdzone.
+**Stan 08.12.2026:** `dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Na dev: finanse #248–252, wydziały #273, przypisania #271, CSV #274, formularz i testy F02 #262/#268 oraz scenariusze i test cofnięcia dostępu #270/#281. Kontrola VM 08.12 wieczorem: katalog projektu pusty, Rootless Docker nieskonfigurowany; brak działającego wdrożenia w sprawdzonym środowisku. Priorytet #217/#266 i niezależny odbiór #246.
 
 ## Stan produktu
 
@@ -15,7 +15,7 @@
 | F01 | #239 scalony, #238 zamknięte; #253 osobno. |
 | Wyszukiwanie i eksport | #257 i #274 scalone; dalsze raporty kwot #215. |
 | PostgreSQL | #247: oba pliki SQL dodane, CI PASS, konflikt z dev; sprawdzić aktualizację istniejącej bazy. |
-| Staging, SAML2 | VM, Docker i katalog gotowe; Rootless Docker do konfiguracji przez studentów. #217/#266, #246 odbiór. |
+| Staging, SAML2 | **P0 — wdrożenie przed nami:** kontrola 08.12: pusty katalog i brak skonfigurowanego Rootless Docker. #217/#266 uruchomienie, #246 niezależny odbiór. |
 | Backup/restore | #280/#279: raport niezależnej próby, CI PASS; konflikt, uzupełnić liczby i odczyt danych aplikacji. #230 czeka na odbiór. |
 
 **5 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #282. Konflikty: #247, #263, #280. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).

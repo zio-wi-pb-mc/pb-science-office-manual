@@ -1,6 +1,6 @@
 # Co robić teraz — 8 grudnia
 
-**Stan 08.12.2026:** `dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Na dev: finanse #248–252, wydziały #273, przypisania #271, CSV #274, formularz i testy F02 #262/#268 oraz scenariusze i test cofnięcia dostępu #270/#281. VM, Docker i katalog projektu gotowe; wdrożenie i odbiór #217/#246 nadal niepotwierdzone.
+**Stan 08.12.2026:** `dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Na dev: finanse #248–252, wydziały #273, przypisania #271, CSV #274, formularz i testy F02 #262/#268 oraz scenariusze i test cofnięcia dostępu #270/#281. Kontrola VM 08.12 wieczorem: katalog projektu pusty, Rootless Docker nieskonfigurowany; brak działającego wdrożenia w sprawdzonym środowisku. Priorytet #217/#266 i niezależny odbiór #246.
 
 ## Najbliższe zajęcia i kolejny tydzień
 
@@ -8,12 +8,21 @@
 |---|---|---|
 | A | Finanse #248–252 scalone. #264 niezależny odbiór na dev, #214 domknięcie kryteriów. | #215 raporty kwot; CSV listy projektów #274 na dev. |
 | B | #262/#268 scalone; #263 konflikt, CI PASS. Odbiór widoków #245, zamknąć #242/#244 po potwierdzeniu. | #253, odbiór obu formularzy, pomoc w UI i testach finansów po domknięciu F02. |
-| C | VM dostępna: Rootless Docker i wdrożenie #217/#266, #246 odbiór. Instrukcja: [Środowiska](18-srodowiska-mvp.md). | #280 raport restore (#279/#230), #247 CI PASS — konflikt i próba aktualizacji istniejącej bazy. |
+| C | **P0: działające Demo na VM na najbliższe zajęcia**, #217/#266, #246 odbiór. Instrukcja: [Środowiska](18-srodowiska-mvp.md). | #280 raport restore (#279/#230), #247 CI PASS — konflikt i próba aktualizacji istniejącej bazy. |
 | D | #259 poprawiona reguła roku, CI PASS; #265 niezależny odbiór, zweryfikować źródłowe mapowanie wydziałów. | Próbna migracja na osobnej bazie; uzgodnić z A trwały import finansów. |
 | E | #270/#281 scalone; zamknąć #181 po odbiorze. #120 macierz ról. | #249 lokalny SAML2 i metadane; testy uprawnień na dev. |
 | F | #282 filtr wydziału (#276, M zatwierdzone), CI PASS; peer review. Wsparcie finansów i importera. | Koordynacja integracji A/D/E, #213 i odbiór #246. |
 
 Studenci samodzielnie scalają PR-y do dev po review i zielonym CI. Najpierw domykamy bieżące prace. Liderzy uzgadniają zależności i recenzentów w istniejących Issues; nowe zadania tylko w razie potrzeby.
+
+## Na najbliższe zajęcia — przygotowanie pokazu
+
+- **C — Vladislav i Mykola:** jedno wspólne wdrożenie #266, rootless Docker, aktualny dev, osobna baza, migracje, jawny seed, uruchomienie lokalne i przez /test/. W #266 podać SHA, potwierdzenie rootless, stan usług oraz wyniki health/readiness, logowania, static i CSRF. Gdy coś nie działa, zgłosić konkretny błąd i potrzebną zmianę od razu.
+- **C — Nazar:** niezależnie wykonać #246 najpierw lokalnie, następnie na VM; zapisać SHA i PASS/FAIL dla pełnych scenariuszy. Nie czekać na wdrożenie z próbą lokalną.
+- **A/B/E/F:** przygotować krótkie, powtarzalne scenariusze na syntetycznych danych: A — budżet i operacja finansowa; B — F01 zapis i ponowny odczyt (F02 tylko po integracji i odbiorze); E — dwa konta i odmowa dostępu; F — lista, szczegóły, CRUD i CSV. F koordynuje kolejność pokazu z C. Wyniki w istniejących Issues, nie w nowym obszernym dokumencie.
+- **D:** kontynuować #259/#265 na odrębnej bazie, przygotować krótkie zestawienie liczby zaimportowanych, odrzuconych i wstrzymanych rekordów. Nie blokować pierwszego pokazu przez importer.
+
+Na zajęciach pokazujemy działające fragmenty, a jeśli staging jest zablokowany — lokalne Demo i konkretną listę blokad. Nie używamy rzeczywistych danych ani kont uczelnianych.
 
 ## Zadania i wykonawcy
 
@@ -30,8 +39,8 @@ Studenci samodzielnie scalają PR-y do dev po review i zielonym CI. Najpierw dom
 | C — @Grinnazar | [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) | Odbiór lokalny i staging: dwa konta, CRUD, F01 i smoke finansów; PASS/FAIL |
 | C — @wersosn | #279 / PR #280, #246/#265 | Uzupełnić raport backup/restore, konflikt z dev; następnie niezależny odbiór stagingu i wsparcie D |
 | C — @Maciek-Sawicki | [#230](https://github.com/zio-wi-pb-mc/pb-science-office/issues/230) | Review #280, odbiór #230 po uzupełnieniu raportu |
-| C — @kolyasiquez | [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) | Rootless Docker na VM, prefiks /test/, HTTPS, cookies, static i CSRF |
-| C — @Leucist | [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217), [#233](https://github.com/zio-wi-pb-mc/pb-science-office/issues/233) | Priorytet: wdrożenie na VM, koordynacja dostępu i #246; #247 ma już CI PASS; rozwiązać konflikt i sprawdzić przejście ze starej bazy |
+| C — @kolyasiquez | [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) | Rootless Docker na VM, wspólne uruchomienie z Vladislavem, prefiks /test/, HTTPS, cookies, static i CSRF; wynik w #266 |
+| C — @Leucist | [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217), [#233](https://github.com/zio-wi-pb-mc/pb-science-office/issues/233) | Priorytet: działające Demo na VM na najbliższe zajęcia, koordynacja #266/#246; #247 ma już CI PASS; rozwiązać konflikt i sprawdzić przejście ze starej bazy |
 | D — @TS40 | [#216](https://github.com/zio-wi-pb-mc/pb-science-office/issues/216), [PR #259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) | #259: poprawiony klucz z rokiem, niezależne review/test #265; ustalić trwałe finanse i mapowanie wydziałów |
 | D — @Orangunio | [#265](https://github.com/zio-wi-pb-mc/pb-science-office/issues/265) | Niezależna kontrola migracji: liczby, lata, odrzucenia, sumy |
 | E — @CzaroAmaro | [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120), testy #271 | #173 zakończone, #281 na dev; szersze role, odbiór #181 i przypisań |

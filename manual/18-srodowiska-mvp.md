@@ -10,7 +10,7 @@
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
 | **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev a039c8d; #246 do odbioru |
-| **Shared Staging** | Procedura w `docs/shared-staging.md` | VM, Docker i katalog projektu przygotowane; konfiguracja Rootless Docker, wdrożenie i odbiór przed nami (#266/#246) |
+| **Shared Staging** | Procedura w `docs/shared-staging.md` | Kontrola 08.12: katalog projektu pusty, Rootless Docker nieskonfigurowany; wdrożenie i odbiór przed nami (#266/#246) |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
 ## Local Dev
@@ -48,7 +48,7 @@ Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie za
 
 ## Shared Staging — serwer testowy uczelni
 
-VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Aplikacja nie została jeszcze odebrana.
+VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Kontrola 08.12 wieczorem: katalog projektu jest pusty, usługa rootless Docker nie istnieje, a konto wdrożeniowe nie ma dostępu do systemowego gniazda Docker (zgodnie z założeniem). Nie potwierdzono uruchomienia aplikacji. Celem najbliższych zajęć jest działające Demo lub lokalna próba i konkretna lista blokad w #266.
 
 | Parametr | Wartość |
 |---|---|
@@ -83,6 +83,12 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 2. Uzgodnijcie port backendu i obsługę prefiksu /test/ z administratorem; port SSH nie jest portem aplikacji. Wdrożenie na znanym SHA dev, zgodnie z docs/shared-staging.md, DEBUG=False, odrębna baza, syntetyczny seed. Bez publikowania portu PostgreSQL na zewnątrz.
 3. Sprawdźcie HTTPS, static, formularze i CSRF, odrębne nazwy cookies, przekierowania, health i wersję. Nie zmieniajcie starej aplikacji ani uczelnianego proxy bez uzgodnienia.
 4. #246: niezależny odbiór na serwerze, zapis SHA i PASS/FAIL, GO/NO-GO do pokazu. Backup/restore i rollback.
+
+### Co zgłosić w #266 przed zajęciami
+
+- SHA wdrożonego dev (`git rev-parse --short HEAD`), potwierdzenie trybu rootless (`docker info`), stan usług (`docker compose -f compose.yaml -f compose.demo.yaml ps`).
+- Wynik health/readiness i wersji lokalnie oraz przez proxy, logowanie i wylogowanie, static, formularz POST/CSRF. Podawać faktyczny wynik, nie tylko status CI.
+- Jeśli konfiguracja się nie powiedzie: krok, konkretny błąd i potrzebna pomoc; bez haseł, tokenów i całych plików .env. Nie kasować wolumenów i nie przechodzić na systemowego Dockera. #246 prowadzić lokalnie niezależnie.
 
 ### Dane testowe
 

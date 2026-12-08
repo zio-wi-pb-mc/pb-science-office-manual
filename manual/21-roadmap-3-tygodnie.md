@@ -1,12 +1,13 @@
 # Roadmapa zespołów A–F
 
-Stan: 8 grudnia. VM testowa jest dostępna; wdrożenie i odbiór nadal niepotwierdzone. #262/#268/#270/#281 na dev. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
+Stan: 8 grudnia. VM testowa jest dostępna; kontrola wieczorem 08.12 potwierdziła pusty katalog projektu i brak skonfigurowanego Rootless Docker. #262/#268/#270/#281 na dev. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
 
 ## Bramki terminowe
 
 | Orientacyjnie | Rezultat |
 |---|---|
-| Najbliższe dni | Wdrożenie na VM #217/#266, #246 PASS na stagingu; pokaz Działowi Nauki i potwierdzenie zakresu |
+| Najbliższe zajęcia | Działające Demo na VM #217/#266 i pierwsza próba #246 (lokalnie i na stagingu); jeśli blokada, konkretny raport w #266 i lokalne Demo. A/B/E/F przygotowują krótkie scenariusze. |
+| Po odbiorze stagingu | #246 GO do pokazu Działowi Nauki i potwierdzenie zakresu |
 | Pierwsza połowa grudnia | Odbiór finansów, widoki F02 (#263), importer, raporty i przygotowanie SAML2 |
 | Przed świętami | Podstawowy importer i CSV, uzgodnione operacje finansowe na dev; próba migracji w izolacji |
 | Początek stycznia | Kontrola migracji, SAML2, role PostgreSQL i odtwarzanie; środowisko UAT |
