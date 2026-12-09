@@ -1,12 +1,14 @@
 # Dashboard projektu i leaderboard
 
-**Stan 09.12.2026:** `dev` = `14af05c`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48176536586). #282 (filtr wydziału HTML/JSON/CSV) już na dev; #242/#244 zamknięte, #263 bez konfliktu i CI PASS. D: #259 po niezależnej próbie, nowy #283 z raportem uzgodnienia importu. F potwierdził lokalne Docker Demo (08.12, `a039c8d`, DEBUG=False). Kontrola VM 08.12 wieczorem: pusty katalog i brak rootless; do 09.12 nie zgłoszono uruchomienia stagingu. Priorytet #217/#266 i niezależny odbiór #246.
+**Stan 09.12.2026:** `dev` = `14af05c`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48176536586). #282 (filtr wydziału) na dev; #242/#244 zamknięte, #263 bez konfliktu i CI PASS. #280 poprawiony, CI PASS, bez konfliktu; nowy #284 (współbieżność edycji i planu), CI PASS. D: #259 po niezależnej próbie, #283 w review. F potwierdził lokalne Docker Demo 08.12. Kontrola VM 08.12: pusty katalog i brak rootless; nadal brak zgłoszenia uruchomienia stagingu.
+
+**16.12 (środa), 12:00: wspólne testy wszystkich zespołów na VM.** Do 11.12 uruchomienie, 11–15.12 próby grup, 15.12 wspólna wersja i smoke. [Scenariusze testowe](16-propozycje-zadan-po-audycie.md).
 
 ## Stan produktu
 
 | Obszar | Stan |
 |---|---|
-| Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
+| Projekty | CRUD/ORM na dev, #284/#277 (współbieżność edycji i planu) CI PASS, review A. #246 czeka na odbiór. |
 | Finanse | #248–252 scalone; odbiór #214/#264 jeszcze przed nami. |
 | Wydziały | #273/#282 na dev; filtr HTML/JSON/CSV, poprawka zakresu BigAutoField. #276 do zamknięcia; mapowanie źródłowe nadal otwarte. |
 | Import | #259: niezależna próba F (104 testy PASS), korekta etykiety licznika. #283: raport próby na dumpie, CI PASS, zależy od #259. Finanse nadal nie są trwale importowane. |
@@ -16,9 +18,9 @@
 | Wyszukiwanie i eksport | #257/#274/#282 scalone; dalsze raporty kwot #215. |
 | PostgreSQL | #247: oba pliki SQL dodane, CI PASS, konflikt z dev; sprawdzić aktualizację istniejącej bazy. |
 | Staging, SAML2 | **P0 — wdrożenie przed nami:** kontrola 08.12: pusty katalog i brak skonfigurowanego Rootless Docker. #217/#266 uruchomienie, #246 niezależny odbiór. F zgłosił lokalne Demo PASS (08.12); nie jest to staging. |
-| Backup/restore | #280/#279: raport niezależnej próby, CI PASS; konflikt, uzupełnić liczby i odczyt danych aplikacji. #230 czeka na odbiór. |
+| Backup/restore | #280/#279 poprawiony: 24 rekordy tabeli aplikacji przed/po, odczyt potwierdzony w raporcie; CI PASS, bez konfliktu. Końcowe review Macieja, #230 czeka na odbiór. |
 
-**5 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #283. Konflikty: #247 i #280; #263 już bez konfliktu. #283 po #259. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**6 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #283, #284. Konflikt: #247. #283 po #259; #280, #263 i #284 bez konfliktów. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 [Zadania i wykonawcy](16-propozycje-zadan-po-audycie.md)
 

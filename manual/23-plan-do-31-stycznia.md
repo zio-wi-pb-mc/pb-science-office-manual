@@ -4,7 +4,7 @@
 
 ## Pierwsze wdrożenie testowe
 
-VM udostępniona 07.12. Kontrola 08.12: katalog projektu pusty, Rootless Docker jeszcze nieskonfigurowany. Zespół C przygotowuje działające Demo na najbliższe zajęcia (#217/#266); w razie blokady zgłasza konkretny błąd i pokazuje lokalne Demo. #246 potwierdza gotowość do pokazu na danych syntetycznych. Liderzy A/B/E/F przygotowują krótkie scenariusze użytkowe; F zgłosił lokalny PASS 08.12. Przed kontami uczelnianymi lub rzeczywistymi danymi uzgodnić izolację i odbiór bezpieczeństwa.
+VM udostępniona 07.12. Kontrola 08.12: katalog projektu pusty, Rootless Docker jeszcze nieskonfigurowany. Zespół C z F przygotowuje działające Demo do 11.12 (#217/#266); w razie blokady zgłasza konkretny błąd od razu. #246 potwierdza gotowość do pokazu na danych syntetycznych. Liderzy A/B/E/F przygotowują krótkie scenariusze użytkowe; F zgłosił lokalny PASS 08.12. 11–15.12 wszystkie zespoły testują wspólną wersję i poprawiają błędy. **16.12, środa, godz. 12:00: wspólny odbiór integracyjny A–F na VM.** Jest to próba studencka przed pokazem, nie formalny odbiór Działu Nauki. [Plan scenariuszy](16-propozycje-zadan-po-audycie.md). Przed kontami uczelnianymi lub rzeczywistymi danymi uzgodnić izolację i odbiór bezpieczeństwa.
 
 ## Decyzje z Działem Nauki
 

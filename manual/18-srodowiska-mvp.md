@@ -48,7 +48,7 @@ Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłączni
 
 ## Shared Staging — serwer testowy uczelni
 
-VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Kontrola 08.12 wieczorem: katalog projektu jest pusty, usługa rootless Docker nie istnieje, a konto wdrożeniowe nie ma dostępu do systemowego gniazda Docker (zgodnie z założeniem). Do kontroli 09.12 brak zgłoszenia uruchomienia aplikacji na VM; lokalna próba F nie jest potwierdzeniem stagingu. Celem najbliższych zajęć jest działające Demo lub lokalna próba i konkretna lista blokad w #266.
+VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Kontrola 08.12 wieczorem: katalog projektu jest pusty, usługa rootless Docker nie istnieje, a konto wdrożeniowe nie ma dostępu do systemowego gniazda Docker (zgodnie z założeniem). Do kontroli 09.12 brak zgłoszenia uruchomienia aplikacji na VM; lokalna próba F nie jest potwierdzeniem stagingu. Celem jest działające Demo na VM do 11.12, tak aby wszyscy studenci mogli testować przed wspólnym spotkaniem 16.12 o 12:00. Jeżeli wystąpi blokada, zgłoście ją od razu w #266; lokalny PASS nie zastępuje stagingu.
 
 | Parametr | Wartość |
 |---|---|
@@ -84,7 +84,11 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 3. Sprawdźcie HTTPS, static, formularze i CSRF, odrębne nazwy cookies, przekierowania, health i wersję. Nie zmieniajcie starej aplikacji ani uczelnianego proxy bez uzgodnienia.
 4. #246: niezależny odbiór na serwerze, zapis SHA i PASS/FAIL, GO/NO-GO do pokazu. Backup/restore i rollback.
 
-### Co zgłosić w #266 przed zajęciami
+### Przygotowanie wspólnego testu 16.12, godz. 12:00
+
+C/F udostępniają jedną wersję na VM do 11.12, konta testowe i osobne syntetyczne projekty/przypisania; dostęp do aplikacji przekazują prywatnie. Pozostali studenci nie potrzebują SSH do testów przeglądarkowych. Do 15.12 wszystkie grupy wykonują scenariusze z [planu testów](16-propozycje-zadan-po-audycie.md). Przed aktualizacją kopia zapasowa; 15.12 uzgodnić SHA i smoke. Nie resetować danych wspólnego środowiska w trakcie prób. Testy importu i restore przeprowadzać na izolowanych bazach, nie na bazie wspólnego stagingu. Na spotkaniu zwykła równoczesna praca kont, bez nieuzgodnionych testów obciążeniowych.
+
+### Co zgłosić w #266 do 11.12
 
 - SHA wdrożonego dev (`git rev-parse --short HEAD`), potwierdzenie trybu rootless (`docker info`), stan usług (`docker compose -f compose.yaml -f compose.demo.yaml ps`).
 - Wynik health/readiness i wersji lokalnie oraz przez proxy, logowanie i wylogowanie, static, formularz POST/CSRF. Podawać faktyczny wynik, nie tylko status CI.
@@ -96,7 +100,7 @@ Pierwszy pokaz na danych syntetycznych. Zespół D może wykorzystać udostępni
 
 ## Backup/restore i role bazy
 
-#280/#279: niezależny raport backup/restore na gałęzi, do uzupełnienia o liczby rekordów i odczyt danych aplikacji; #230 jeszcze otwarte. #247: rozdzielenie ról PostgreSQL, CI PASS, konflikt z dev; przed użyciem istniejących danych sprawdzić bezpieczną aktualizację wolumenu i odbiór. Nie kasować bazy w celu rozwiązania problemu inicjalizacji ról.
+#280/#279: raport uzupełniony o liczby rekordów (24 rekordy aplikacji przed/po) i odczyt danych; CI PASS, bez konfliktu; końcowe review Macieja, #230 jeszcze otwarte. #247: rozdzielenie ról PostgreSQL, CI PASS, konflikt z dev; przed użyciem istniejących danych sprawdzić bezpieczną aktualizację wolumenu i odbiór. Nie kasować bazy w celu rozwiązania problemu inicjalizacji ról.
 
 ## Logowanie uczelniane
 
