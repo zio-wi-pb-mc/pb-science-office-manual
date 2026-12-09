@@ -2,14 +2,14 @@
 
 **Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Aktualne przydziały i zakresy: [Co robić teraz](16-propozycje-zadan-po-audycie.md).
 
-**Stan zweryfikowany: 08.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
+**Stan repozytorium: 09.12.2026; kontrola VM: 08.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
 
 ## Co istnieje
 
 | Środowisko | Sposób pracy | Aktualny status |
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
-| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev a039c8d; #246 do odbioru |
+| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev 14af05c; #246 do odbioru |
 | **Shared Staging** | Procedura w `docs/shared-staging.md` | Kontrola 08.12: katalog projektu pusty, Rootless Docker nieskonfigurowany; wdrożenie i odbiór przed nami (#266/#246) |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
@@ -44,11 +44,11 @@ Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłączni
 5. Wylogowanie i powtórna próba wejścia.
 6. F01: nowa fiszka, zapis do bazy, ponowny odczyt, odmowa cudzej fiszki.
 
-Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
+08.12 Paweł potwierdził w #217 lokalny Docker Demo na `a039c8d`, DEBUG=False: tworzenie/edycja projektu, ponowne logowanie i odmowa dla drugiego konta. Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48176536586) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
 
 ## Shared Staging — serwer testowy uczelni
 
-VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Kontrola 08.12 wieczorem: katalog projektu jest pusty, usługa rootless Docker nie istnieje, a konto wdrożeniowe nie ma dostępu do systemowego gniazda Docker (zgodnie z założeniem). Nie potwierdzono uruchomienia aplikacji. Celem najbliższych zajęć jest działające Demo lub lokalna próba i konkretna lista blokad w #266.
+VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Kontrola 08.12 wieczorem: katalog projektu jest pusty, usługa rootless Docker nie istnieje, a konto wdrożeniowe nie ma dostępu do systemowego gniazda Docker (zgodnie z założeniem). Do kontroli 09.12 brak zgłoszenia uruchomienia aplikacji na VM; lokalna próba F nie jest potwierdzeniem stagingu. Celem najbliższych zajęć jest działające Demo lub lokalna próba i konkretna lista blokad w #266.
 
 | Parametr | Wartość |
 |---|---|

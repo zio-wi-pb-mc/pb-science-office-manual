@@ -1,6 +1,6 @@
 # Roadmapa zespołów A–F
 
-Stan: 8 grudnia. VM testowa jest dostępna; kontrola wieczorem 08.12 potwierdziła pusty katalog projektu i brak skonfigurowanego Rootless Docker. #262/#268/#270/#281 na dev. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
+Stan: 9 grudnia. VM testowa jest dostępna; kontrola wieczorem 08.12 potwierdziła pusty katalog projektu i brak skonfigurowanego Rootless Docker. #262/#268/#270/#281/#282 na dev; F zgłosił lokalny Demo PASS, D raport próby migracji #283. [Aktualne zadania i wykonawcy](16-propozycje-zadan-po-audycie.md) są wspólną listą prac. Statusy PR i punkty: [dashboard](19-dashboard-projektu.md).
 
 ## Bramki terminowe
 

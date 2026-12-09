@@ -4,11 +4,11 @@
 
 ## Pierwsze wdrożenie testowe
 
-VM udostępniona 07.12. Kontrola 08.12: katalog projektu pusty, Rootless Docker jeszcze nieskonfigurowany. Zespół C przygotowuje działające Demo na najbliższe zajęcia (#217/#266); w razie blokady zgłasza konkretny błąd i pokazuje lokalne Demo. #246 potwierdza gotowość do pokazu na danych syntetycznych. Liderzy A/B/E/F przygotowują krótkie scenariusze użytkowe. Przed kontami uczelnianymi lub rzeczywistymi danymi uzgodnić izolację i odbiór bezpieczeństwa.
+VM udostępniona 07.12. Kontrola 08.12: katalog projektu pusty, Rootless Docker jeszcze nieskonfigurowany. Zespół C przygotowuje działające Demo na najbliższe zajęcia (#217/#266); w razie blokady zgłasza konkretny błąd i pokazuje lokalne Demo. #246 potwierdza gotowość do pokazu na danych syntetycznych. Liderzy A/B/E/F przygotowują krótkie scenariusze użytkowe; F zgłosił lokalny PASS 08.12. Przed kontami uczelnianymi lub rzeczywistymi danymi uzgodnić izolację i odbiór bezpieczeństwa.
 
 ## Decyzje z Działem Nauki
 
-Po pierwszym pokazie ustalamy wymagane formularze, zasady rezerw i narzutów, format raportów, zakres migracji historycznej i osoby do testów użytkownika. Nie zakładamy automatycznego wyłączenia starej aplikacji; ewentualny okres przejściowy wymaga uzgodnienia. Nie dodajemy kolejnych formularzy przed potwierdzeniem potrzeb.
+Po pierwszym pokazie ustalamy wymagane formularze, zasady rezerw i narzutów, format raportów, zakres migracji historycznej i osoby do testów użytkownika. Nie zakładamy automatycznego wyłączenia starej aplikacji; ewentualny okres przejściowy wymaga uzgodnienia. Nie dodajemy kolejnych formularzy przed potwierdzeniem potrzeb. #275: uzgodnić konieczność archiwizacji/przywracania w MVP, role, zachowanie przypisań i blokadę przy otwartej rezerwacji.
 
 ## Kryteria przekazania
 

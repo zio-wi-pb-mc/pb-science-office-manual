@@ -1,6 +1,6 @@
 # Dashboard projektu i leaderboard
 
-**Stan 08.12.2026:** `dev` = `a039c8d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48128729294). Na dev: finanse #248–252, wydziały #273, przypisania #271, CSV #274, formularz i testy F02 #262/#268 oraz scenariusze i test cofnięcia dostępu #270/#281. Kontrola VM 08.12 wieczorem: katalog projektu pusty, Rootless Docker nieskonfigurowany; brak działającego wdrożenia w sprawdzonym środowisku. Priorytet #217/#266 i niezależny odbiór #246.
+**Stan 09.12.2026:** `dev` = `14af05c`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48176536586). #282 (filtr wydziału HTML/JSON/CSV) już na dev; #242/#244 zamknięte, #263 bez konfliktu i CI PASS. D: #259 po niezależnej próbie, nowy #283 z raportem uzgodnienia importu. F potwierdził lokalne Docker Demo (08.12, `a039c8d`, DEBUG=False). Kontrola VM 08.12 wieczorem: pusty katalog i brak rootless; do 09.12 nie zgłoszono uruchomienia stagingu. Priorytet #217/#266 i niezależny odbiór #246.
 
 ## Stan produktu
 
@@ -8,23 +8,23 @@
 |---|---|
 | Projekty | #235/#237/#236/#272/#269 na dev. CRUD #221 i ORM #254 zakończone; #246 czeka na odbiór. |
 | Finanse | #248–252 scalone; odbiór #214/#264 jeszcze przed nami. |
-| Wydziały | #273 scalony; filtr wydziału #282 otwarty (CI PASS); D potwierdza mapowanie wydzial.id_w. |
-| Import | #259: poprawiona reguła roku, CI PASS, niezależny odbiór #265; finanse jeszcze nie są trwale importowane. |
-| F02 | #262/#268 scalone; #263 konflikt, CI PASS, odbiór #245. #242/#244 nadal otwarte. |
+| Wydziały | #273/#282 na dev; filtr HTML/JSON/CSV, poprawka zakresu BigAutoField. #276 do zamknięcia; mapowanie źródłowe nadal otwarte. |
+| Import | #259: niezależna próba F (104 testy PASS), korekta etykiety licznika. #283: raport próby na dumpie, CI PASS, zależy od #259. Finanse nadal nie są trwale importowane. |
+| F02 | #262/#268 scalone; #242/#244 zamknięte, 36/36 F02, raport 625 PASS/2 SKIP. #263 bez konfliktu, CI PASS, odbiór #245. |
 | Dostęp | #271/#270/#281 na dev; test cofnięcia dostępu do CSV i finansów; #181 nadal otwarte, #120/SAML2 w toku. |
 | F01 | #239 scalony, #238 zamknięte; #253 osobno. |
-| Wyszukiwanie i eksport | #257 i #274 scalone; dalsze raporty kwot #215. |
+| Wyszukiwanie i eksport | #257/#274/#282 scalone; dalsze raporty kwot #215. |
 | PostgreSQL | #247: oba pliki SQL dodane, CI PASS, konflikt z dev; sprawdzić aktualizację istniejącej bazy. |
-| Staging, SAML2 | **P0 — wdrożenie przed nami:** kontrola 08.12: pusty katalog i brak skonfigurowanego Rootless Docker. #217/#266 uruchomienie, #246 niezależny odbiór. |
+| Staging, SAML2 | **P0 — wdrożenie przed nami:** kontrola 08.12: pusty katalog i brak skonfigurowanego Rootless Docker. #217/#266 uruchomienie, #246 niezależny odbiór. F zgłosił lokalne Demo PASS (08.12); nie jest to staging. |
 | Backup/restore | #280/#279: raport niezależnej próby, CI PASS; konflikt, uzupełnić liczby i odczyt danych aplikacji. #230 czeka na odbiór. |
 
-**5 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #282. Konflikty: #247, #263, #280. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**5 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #283. Konflikty: #247 i #280; #263 już bez konfliktu. #283 po #259. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 [Zadania i wykonawcy](16-propozycje-zadan-po-audycie.md)
 
 ## Contribution Leaderboard — 07.12
 
-**236 pkt** (ostatnie rozliczenie 07.12, bez zmian). #262/#268/#270 scalone, ale powiązane Issues nadal otwarte; #281/#278 wymaga weryfikacji merytorycznego review. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
+**236 pkt** (ostatnie rozliczenie 07.12, bez zmian). #242/#244 zamknięte po odbiorze; #181 i #276 nadal otwarte. Nowe punkty wymagają osobnego rozliczenia zgodnie z #86; #281/#278 wymaga weryfikacji merytorycznego review. Zestawienie zgodne z [Issue #86](https://github.com/zio-wi-pb-mc/pb-science-office/issues/86). Nie jest automatyczną oceną z przedmiotu.
 
 ### Ranking indywidualny — aktualizacja 07.12.2026
 
