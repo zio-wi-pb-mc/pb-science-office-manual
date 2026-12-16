@@ -81,6 +81,103 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 
 `/test/` — środowisko studenckie, wdrożenia przez C po uzgodnieniu z F; `/test/mc/` — środowisko odbioru prowadzącego. Obie instancje mogą działać jednocześnie, ale potrzebują osobnych backendów, projektów Compose, wolumenów, baz, sekretów, nazw i ścieżek cookies. C uzgadnia port backendu z prowadzącym w #266, potwierdza lokalny health/version, a prowadzący podłącza reverse proxy. Testujemy oba adresy, odrębne sesje, CSRF, statykę i brak ingerencji między instancjami. Wspólny origin nie stanowi granicy bezpieczeństwa: tylko dane syntetyczne, bez kont produkcyjnych.
 
+## Zespol C — uruchomienie /test/ krok po kroku
+
+**Wykonawcy:** @Leucist i @kolyasiquez — wdrożenie; @Grinnazar — niezależny odbiór; @wersosn i @Maciek-Sawicki — backup/restore. Koordynacja w [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266), odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246).
+
+### 1. Przygotowanie
+
+- Zalogować się na przekazane konto wdrożeniowe, nie na konto prowadzącego. Repo: `/opt/pb-science-office`. Potwierdzić Rootless Docker; instrukcja wyżej. Sprawdzić dostępne RAM/dysk oraz zajęte porty (`free -h`, `df -h`, `ss -ltn`). VM jest współdzielona; nie zatrzymywać innych usług.
+- Port roboczy **18081**, bind `127.0.0.1` — uzgodnić w #266 przed startem. **18082 należy do /test/mc/**. Nie zmieniać reverse proxy samodzielnie.
+- Zatwierdzony SHA z zielonym CI. #286 dostarcza `compose.staging.yaml`; jeśli nadal nie jest scalony, zakończyć review/merge przez autora albo uzgodnić test konkretnego SHA gałęzi w #266. Nie wdrażać nieokreślonej mieszanki zmian.
+
+```bash
+cd /opt/pb-science-office
+git status --short
+git fetch origin
+git rev-parse HEAD
+docker info
+docker compose version
+ss -ltn
+```
+
+Na czystej gałęzi dev po merge #286: `git switch dev && git pull --ff-only`. Jeśli katalog zawiera lokalne zmiany, uzgodnić aktualizację, nie robić reset --hard.
+
+### 2. Konfiguracja Demo
+
+Utworzyć `.env` tylko przy pierwszym wdrożeniu (np. `install -m 600 .env.example .env`); istniejący plik zachować. Ustawić wartości:
+
+| Parametr | Wartość |
+|---|---|
+| DEMO_HOST_PORT | 18081 (po potwierdzeniu) |
+| DEMO_BIND_IP | 127.0.0.1 |
+| DEMO_PUBLIC_HOST | nauka.pb.edu.pl |
+| DEMO_DB_NAME | pb_science_office_demo (własna baza) |
+| DEMO_DB_USER | pb_demo |
+| DEMO_DB_PASSWORD i DEMO_SECRET_KEY | osobne losowe sekrety, np. openssl rand -hex 32 |
+| APP_VERSION | student-demo |
+
+Compose #286 ustawia `APP_ENV=demo`, `DEBUG=False`, `DEMO_URL_PREFIX=/test` oraz flagi demo. Nie zmieniać na APP_ENV=staging bez dostosowania gate/seed. Osobny projekt Compose `pb-science-office-staging`, osobny wolumen i cookies `pb_science_demo_session` / `pb_science_demo_csrf` ze ścieżką /test/. DB nie publikuje portu hosta. Nie pokazywać pliku .env.
+
+### 3. Budowa, migracje i start
+
+Na zaakceptowanym commicie z compose.staging.yaml:
+
+```bash
+cd /opt/pb-science-office
+export COMPOSE_FILE=compose.staging.yaml
+export GIT_SHA=$(git rev-parse HEAD)
+(
+  set -e
+  docker compose config --quiet
+  docker compose build django
+  docker compose up -d --wait --wait-timeout 120 db
+  docker compose run --rm --no-deps django python manage.py check
+  docker compose run --rm --no-deps django python manage.py migrate --noinput
+)
+```
+
+**Tylko nowa syntetyczna baza:** zasiej projekty i konta; nie ponawiaj seed na istniejącej bazie bez uzgodnienia, ponieważ zmienia hasła/przypisania.
+
+```bash
+(
+  set -e
+  docker compose run --rm --no-deps django python manage.py seed_demo_projects
+  read -rsp 'Silne haslo kont demo: ' TEST_USER_PASSWORD
+  printf '\n'
+  export TEST_USER_PASSWORD
+  docker compose run --rm --no-deps -e TEST_USER_PASSWORD django \
+    python manage.py seed_test_users --project-assignments --project-operators
+)
+```
+
+```bash
+docker compose up -d --no-deps --wait --wait-timeout 120 django
+docker compose ps
+docker compose exec -T django python manage.py migrate --check
+curl -fsS -H 'Host: nauka.pb.edu.pl' http://127.0.0.1:18081/health/ready/
+curl -fsS -H 'Host: nauka.pb.edu.pl' http://127.0.0.1:18081/version/
+```
+
+Jeśli uzgodniono inny port, zmienić go w poleceniach. Konta dodatkowe i zakresy uprawnień E/F przygotowują z C; seed nie gwarantuje docelowych praw dziekana/rektora. Hasła prywatnie, nie na GitHubie.
+
+### 4. Podłączenie proxy
+
+Po lokalnym PASS zgłosić w #266: SHA, port, status usług, health/version. Prowadzący podłączy trasę Nginx (Apache usuwa /test/ przed przekazaniem; /mc/ pozostaje na 18082, pozostałe ścieżki /test/ trafiają do studenckiego backendu). **Bez tej zmiany /test/ może nadal zwracać 503 mimo działających kontenerów.**
+
+```bash
+curl -fsS https://nauka.pb.edu.pl/test/health/ready/
+curl -fsS https://nauka.pb.edu.pl/test/version/
+curl -fsS https://nauka.pb.edu.pl/test/mc/health/ready/
+curl -fsS https://nauka.pb.edu.pl/test/mc/version/
+```
+
+W przeglądarce: logowanie/wylogowanie, lista i szczegóły, odmowa dostępu, formularz POST/CSRF, statyka, menu, osobne sesje na obu adresach. Potwierdzić, że /test/mc/ nie zmieniło wersji ani danych. C zgłasza PASS/FAIL/BLOCKED, F lub inna grupa niezależnie powtarza #246. Przy aktualizacji zachować backup, poprzedni obraz i SHA; nie używać down -v. Nie wykonywać nieuzgodnionych testów obciążeniowych.
+
+## Docelowa baza PostgreSQL — zadanie C/D
+
+[#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306): odrębna baza docelowa (proponowana nazwa `pb_science_office_prod`), osobny wolumen/instancja, lokalizacja i zasoby uzgodnione z prowadzącym. Nie podłączamy jej do żadnego /test/. C przygotowuje odtwarzalne uruchomienie pustej bazy, migracje, oddzielną rolę migracyjną i ograniczoną rolę aplikacji (#247/#290), brak publicznego portu, sekrety poza repo. D na osobnej bazie próbnej sprawdza import/reimport, spójność kluczy i sekwencji, odrzucenia; A uzgadnia sumy finansowe, E role. C potwierdza backup/restore i rollback (#230/#280). Po akceptacji miejsca i konfiguracji zakładamy pustą bazę docelową. Rzeczywiste dane, konta uczelniane i podłączenie produkcji dopiero po odrębnej zgodzie prowadzącego i administratora. Nie używać seed_demo_projects ani seed_test_users na bazie produkcyjnej.
+
 ### Wdrożenie i odbiór
 
 1. @Leucist i @kolyasiquez koordynują wspólną instalację w #217/#266. Nie uruchamiajcie konkurencyjnych instancji bez uzgodnienia. Sklonujcie prywatne repo z bezpiecznym dostępem (nie zapisujcie osobistych tokenów ani kluczy w miejscu współdzielonym).
