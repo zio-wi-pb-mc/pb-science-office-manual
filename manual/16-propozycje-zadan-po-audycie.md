@@ -18,6 +18,13 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 
 Źródła wyników: [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298), [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296), [#297](https://github.com/zio-wi-pb-mc/pb-science-office/issues/297), [#292](https://github.com/zio-wi-pb-mc/pb-science-office/issues/292). Poprawki serwerowe do obsługi błędów i ról nie są jeszcze częścią dev. To odbiór studencki, nie odbiór Działu Nauki.
 
+## Nowe zgłoszenia po testach
+
+- [#299 — menu i paginacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/299) · [#300 — panel przypisań](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300) · [#301 — proces F01](https://github.com/zio-wi-pb-mc/pb-science-office/issues/301).
+- #299: wspólna nawigacja B/F, test 390 px i desktop.
+- #300: E/F sprawdza istniejący panel Django admin, jawne uprawnienia i dodanie/cofnięcie przypisania zamiast edycji w miejscu. Nie nadawać superuser.
+- #301: B/E/F uzgadnia proces fiszki, właściciela i powiązanie z projektem przed implementacją.
+
 ## Zadania A–F na najbliższe dni
 
 | Zespół | Priorytet i zadanie | Kryterium odbioru |
