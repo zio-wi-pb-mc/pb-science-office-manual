@@ -16,9 +16,9 @@ Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfig
 
 ## Po wspólnych testach 16 grudnia
 
-- Retest na [instancji testowej prowadzącego](https://nauka.pb.edu.pl/test/mc/). Dane syntetyczne, konta przekazane prywatnie.
+- Bieżące testy na [studenckim /test/](https://nauka.pb.edu.pl/test/) po uruchomieniu przez C. Do tego czasu lokalne Demo lub uzgodniony retest na [instancji prowadzącego](https://nauka.pb.edu.pl/test/mc/). Dane syntetyczne, konta przekazane prywatnie.
 - Lista i szczegóły projektów działają; administrator i Dział Nauki mają dostęp do tworzenia i edycji przypisanych projektów. Dziekan i rektor mają tymczasowy odczyt. Trzeba jeszcze potwierdzić zapis i izolację zakresów.
-- Najpilniejsze: menu na małym ekranie, F02 ([PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263)), docelowe role ([#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120)), niezależny odbiór serwera ([#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246)).
+- Najpilniejsze: menu na małym ekranie, F02 ([PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263)), docelowe role ([#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311)), niezależny odbiór serwera ([#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246)).
 - Nowe zgłoszenia: [#299 — menu i paginacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/299) · [#300 — panel przypisań](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300) · [#301 — proces F01](https://github.com/zio-wi-pb-mc/pb-science-office/issues/301).
 - F01 jest osobnym formularzem; powiązanie z projektem wymaga uzgodnienia. Nie jest to dowód utraty danych.
 - Każdy student kończy scenariusze i zgłasza rzeczywiste błędy: URL, rola, kroki, oczekiwany/rzeczywisty wynik, czas i wersja. Nie publikujemy haseł ani danych rzeczywistych.
