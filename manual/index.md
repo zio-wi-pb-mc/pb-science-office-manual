@@ -10,6 +10,8 @@
 
 **C — dwa pilne zadania:** [uruchomienie /test/ krok po kroku](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku) ([#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)) i [przygotowanie docelowej bazy PostgreSQL](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306). Proste błędy: Issue → samodzielna naprawa → review/CI → merge → retest; można poprawiać także cudzy moduł.
 
+**Pilne nowe błędy finansowe:** [#309](https://github.com/zio-wi-pb-mc/pb-science-office/issues/309) (mylące potwierdzenie planu) i [#308](https://github.com/zio-wi-pb-mc/pb-science-office/issues/308) (wydatek z rezerwy). Docelowy odczyt ról: [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311); testy E: [#310](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310).
+
 ## Po wspólnych testach 16 grudnia
 
 - Retest na [instancji testowej prowadzącego](https://nauka.pb.edu.pl/test/mc/). Dane syntetyczne, konta przekazane prywatnie.
