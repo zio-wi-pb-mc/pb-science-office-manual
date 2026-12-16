@@ -4,6 +4,8 @@
 
 **Priorytet P0:** [#302 — jeden spójny interfejs](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302). F/B wspólny layout, A finanse, E role, C wdrożenie.
 
+**C — P0:** [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) uruchomienie /test/ ([instrukcja](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku)), [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306) przygotowanie docelowej bazy. Proste błędy naprawiamy samodzielnie przez Issue/PR, niezależnie od grupy, po review i CI.
+
 ## Stan produktu po zajęciach
 
 | Obszar | Stan |
