@@ -79,16 +79,18 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 
 ### Dwie niezależne instancje
 
-`/test/` — środowisko studenckie, wdrożenia przez C po uzgodnieniu z F; `/test/mc/` — środowisko odbioru prowadzącego. Obie instancje mogą działać jednocześnie, ale potrzebują osobnych backendów, projektów Compose, wolumenów, baz, sekretów, nazw i ścieżek cookies. C uzgadnia port backendu z prowadzącym w #266, potwierdza lokalny health/version, a prowadzący podłącza reverse proxy. Testujemy oba adresy, odrębne sesje, CSRF, statykę i brak ingerencji między instancjami. Wspólny origin nie stanowi granicy bezpieczeństwa: tylko dane syntetyczne, bez kont produkcyjnych.
+`/test/` — środowisko studenckie, wdrożenia przez C po uzgodnieniu z F; `/test/mc/` — środowisko odbioru prowadzącego. Obie instancje mogą działać jednocześnie, ale potrzebują osobnych backendów, projektów Compose, wolumenów, baz, sekretów, nazw i ścieżek cookies. Routing na 18081 jest już przygotowany; C potwierdza lokalny health/version i dostęp przez proxy w #266. Testujemy oba adresy, odrębne sesje, CSRF, statykę i brak ingerencji między instancjami. Wspólny origin nie stanowi granicy bezpieczeństwa: tylko dane syntetyczne, bez kont produkcyjnych.
 
 ## Zespol C — uruchomienie /test/ krok po kroku
+
+**Aktualizacja 16.12:** Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfiguracji i reload OK). C może uruchomić backend bez oczekiwania na zmianę proxy. Publiczny dostęp potwierdzić po uruchomieniu aplikacji; lokalny backend `/test/mc/` jest ready.
 
 **Wykonawcy:** @Leucist i @kolyasiquez — wdrożenie; @Grinnazar — niezależny odbiór; @wersosn i @Maciek-Sawicki — backup/restore. Koordynacja w [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266), odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246).
 
 ### 1. Przygotowanie
 
 - Zalogować się na przekazane konto wdrożeniowe, nie na konto prowadzącego. Repo: `/opt/pb-science-office`. Potwierdzić Rootless Docker; instrukcja wyżej. Sprawdzić dostępne RAM/dysk oraz zajęte porty (`free -h`, `df -h`, `ss -ltn`). VM jest współdzielona; nie zatrzymywać innych usług.
-- Port roboczy **18081**, bind `127.0.0.1` — uzgodnić w #266 przed startem. **18082 należy do /test/mc/**. Nie zmieniać reverse proxy samodzielnie.
+- Port **18081**, bind `127.0.0.1` — routing przygotowany przez prowadzącego; sprawdzić dostępność przed startem. **18082 należy do /test/mc/**. Nie zmieniać reverse proxy samodzielnie.
 - Zatwierdzony SHA z zielonym CI. #286 dostarcza `compose.staging.yaml`; jeśli nadal nie jest scalony, zakończyć review/merge przez autora albo uzgodnić test konkretnego SHA gałęzi w #266. Nie wdrażać nieokreślonej mieszanki zmian.
 
 ```bash
@@ -109,7 +111,7 @@ Utworzyć `.env` tylko przy pierwszym wdrożeniu (np. `install -m 600 .env.examp
 
 | Parametr | Wartość |
 |---|---|
-| DEMO_HOST_PORT | 18081 (po potwierdzeniu) |
+| DEMO_HOST_PORT | 18081 |
 | DEMO_BIND_IP | 127.0.0.1 |
 | DEMO_PUBLIC_HOST | nauka.pb.edu.pl |
 | DEMO_DB_NAME | pb_science_office_demo (własna baza) |
@@ -163,7 +165,7 @@ Jeśli uzgodniono inny port, zmienić go w poleceniach. Konta dodatkowe i zakres
 
 ### 4. Podłączenie proxy
 
-Po lokalnym PASS zgłosić w #266: SHA, port, status usług, health/version. Prowadzący podłączy trasę Nginx (Apache usuwa /test/ przed przekazaniem; /mc/ pozostaje na 18082, pozostałe ścieżki /test/ trafiają do studenckiego backendu). **Bez tej zmiany /test/ może nadal zwracać 503 mimo działających kontenerów.**
+Po lokalnym PASS zgłosić w #266: SHA, port, status usług, health/version. Routing Nginx na port 18081 został już przygotowany (test konfiguracji i reload OK). Apache usuwa /test/ przed przekazaniem; /mc/ pozostaje na 18082. Nie trzeba czekać na prowadzącego. Dopóki backend studencki nie działa, /test/ może zwracać 502. Po uruchomieniu potwierdzić publiczny dostęp.
 
 ```bash
 curl -fsS https://nauka.pb.edu.pl/test/health/ready/
