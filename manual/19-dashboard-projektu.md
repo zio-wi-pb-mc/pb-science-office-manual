@@ -6,6 +6,14 @@
 
 **C — P0:** [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) uruchomienie /test/ ([instrukcja](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku)), [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306) przygotowanie docelowej bazy. Proste błędy naprawiamy samodzielnie przez Issue/PR, niezależnie od grupy, po review i CI.
 
+## Nowe wyniki testów — 16.12, kolejna aktualizacja
+
+- **P0** [#309](https://github.com/zio-wi-pb-mc/pb-science-office/issues/309): drugi zapis planu z inną kwotą daje mylący sukces. A/F: odróżnić konflikt od identycznego ponowienia, test dwóch kart i PostgreSQL; sprawdzić również klucze operacji.
+- **P1** [#308](https://github.com/zio-wi-pb-mc/pb-science-office/issues/308): kategoria spoza planu przy finansowaniu z rezerwy — A/F sprawdzają zgodność formularza, usługi i reguły finansowej, test kwoty, narzutów, salda oraz storna.
+- **P1** [#303](https://github.com/zio-wi-pb-mc/pb-science-office/issues/303): kolizja klucza po zmianie roku projektu; F/D, nie zmieniać istniejących kluczy bez kontroli powiązań.
+- **P2** [#307](https://github.com/zio-wi-pb-mc/pb-science-office/issues/307): kolumna wydziału; [#304](https://github.com/zio-wi-pb-mc/pb-science-office/issues/304) (duplikat [#305](https://github.com/zio-wi-pb-mc/pb-science-office/issues/305)): automatyczne filtrowanie. Małe naprawy w ramach wspólnego UI [#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302).
+- [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięte jako dokumentacja. Wdrożenie ról to nowe zadanie [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311), koordynuje E z F/A; niezależne testy [#310](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310). Nie uznawać lokalnego odczytu /test/mc/ za implementację w dev.
+
 ## Stan produktu po zajęciach
 
 | Obszar | Stan |
@@ -14,7 +22,7 @@
 | Finanse | [#204](https://github.com/zio-wi-pb-mc/pb-science-office/issues/204) zamknięte po próbie lokalnej; [PR #287](https://github.com/zio-wi-pb-mc/pb-science-office/pull/287) otwarty z APPROVE. Raporty i CSV na dev ([PR #285](https://github.com/zio-wi-pb-mc/pb-science-office/pull/285)), testy zapisu na stagingu do powtórzenia. |
 | F01 | Lista ograniczona do właściciela; brak powiązania z projektem, do uzgodnienia. |
 | F02 | Model i walidacja na dev; [PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263) otwarty, [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298) gotowe scenariusze; BLOCKED na stagingu. |
-| Dostęp | Dwie role kierownika, operatorzy; lokalnie dodany odczyt dziekana/rektora. Docelowe role [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) otwarte. |
+| Dostęp | Dwie role kierownika, operatorzy; lokalnie dodany odczyt dziekana/rektora. Macierz [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięta; implementacja [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311) otwarta. |
 | Import | [PR #259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) poprawiony, peer APPROVE; [PR #283](https://github.com/zio-wi-pb-mc/pb-science-office/pull/283) do integracji. Baza historyczna zachowana oddzielnie; spójność przypisań i sekwencji do audytu. |
 | Staging | /test/mc/ dostępny na demo; /test/ do odbioru przez C ([#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)). [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296) lokalnie naprawiony, niezależny retest otwarty. |
 | UX | Menu na małym ekranie nie działa według 3 raportów; niespójny wygląd i oznaczenia do poprawy. |
