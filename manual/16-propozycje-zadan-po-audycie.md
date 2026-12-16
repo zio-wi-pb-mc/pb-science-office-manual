@@ -25,6 +25,10 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 - #300: E/F sprawdza istniejący panel Django admin, jawne uprawnienia i dodanie/cofnięcie przypisania zamiast edycji w miejscu. Nie nadawać superuser.
 - #301: B/E/F uzgadnia proces fiszki, właściciela i powiązanie z projektem przed implementacją.
 
+## Wspólny interfejs — priorytet P0
+
+[#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302): F koordynuje z B jeden bazowy szablon Django, wspólne menu, CSS/JS, tabele, formularze i komunikaty; A dostosowuje finanse, E weryfikuje widoczność akcji, C zasoby i wdrożenie. Naprawa #299 w ramach tego samego rozwiązania. Bez nowego frameworka i sześciu osobnych projektów graficznych. Kryterium: wszystkie główne widoki spójne, działają przy 390/768/1440 px, brak martwych linków, niezależny retest na `/test/`.
+
 ## Zadania A–F na najbliższe dni
 
 | Zespół | Priorytet i zadanie | Kryterium odbioru |
@@ -45,7 +49,7 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 - E: @CzaroAmaro, @Emili-d, @michalborawski — zakresy ról #120 i odbiór z F; SAML2 #249 osobno.
 - F: @Pawelkoz201 — #296/#292, koordynacja; @lukaszbondar1, @Patryk-Bura, @NacomiTagiera — wspólna weryfikacja filtrów, edycji, przypisań i regresji.
 
-Liderzy uzgadniają wykonawcę konkretnej naprawy w Issue; nie otwieramy konkurencyjnych PR-ów.
+Liderzy uzgadniają wykonawcę konkretnej naprawy w Issue; nie otwieramy konkurencyjnych PR-ów. Praca samodzielna do następnego odbioru: najpierw podział i blokady w Issues, następnie małe PR-y, niezależny review, wdrożenie i retest. C utrzymuje /test/; /test/mc/ pozostaje do odbioru przez prowadzącego.
 
 ## Scenariusze i zasady zgłoszeń
 
