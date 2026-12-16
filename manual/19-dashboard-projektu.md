@@ -2,6 +2,8 @@
 
 **Stan 16.12.2026 po wspólnych testach:** dev `78bd23d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/49726454704). Instancja prowadzącego [/test/mc/](https://nauka.pb.edu.pl/test/mc/) działa na danych syntetycznych. Zawiera lokalne poprawki, których nie ma jeszcze w dev. Odrębny [/test/](https://nauka.pb.edu.pl/test/) wymaga potwierdzenia przez C (ostatni raport [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293): HTTP 503).
 
+**Priorytet P0:** [#302 — jeden spójny interfejs](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302). F/B wspólny layout, A finanse, E role, C wdrożenie.
+
 ## Stan produktu po zajęciach
 
 | Obszar | Stan |
