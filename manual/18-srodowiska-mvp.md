@@ -77,6 +77,10 @@ cd /opt/pb-science-office
 
 Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker info` potwierdźcie tryb rootless. Jeśli polecenie lub usługa nie działa, przekażcie konkretny błąd prowadzącemu; nie przełączajcie się na systemowego Dockera i nie zmieniajcie zabezpieczeń systemowych.
 
+### Dwie niezależne instancje
+
+`/test/` — środowisko studenckie, wdrożenia przez C po uzgodnieniu z F; `/test/mc/` — środowisko odbioru prowadzącego. Obie instancje mogą działać jednocześnie, ale potrzebują osobnych backendów, projektów Compose, wolumenów, baz, sekretów, nazw i ścieżek cookies. C uzgadnia port backendu z prowadzącym w #266, potwierdza lokalny health/version, a prowadzący podłącza reverse proxy. Testujemy oba adresy, odrębne sesje, CSRF, statykę i brak ingerencji między instancjami. Wspólny origin nie stanowi granicy bezpieczeństwa: tylko dane syntetyczne, bez kont produkcyjnych.
+
 ### Wdrożenie i odbiór
 
 1. @Leucist i @kolyasiquez koordynują wspólną instalację w #217/#266. Nie uruchamiajcie konkurencyjnych instancji bez uzgodnienia. Sklonujcie prywatne repo z bezpiecznym dostępem (nie zapisujcie osobistych tokenów ani kluczy w miejscu współdzielonym).
