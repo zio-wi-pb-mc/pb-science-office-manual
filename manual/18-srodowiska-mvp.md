@@ -163,7 +163,7 @@ curl -fsS -H 'Host: nauka.pb.edu.pl' http://127.0.0.1:18081/version/
 
 Jeśli uzgodniono inny port, zmienić go w poleceniach. Konta dodatkowe i zakresy uprawnień E/F przygotowują z C; seed nie gwarantuje docelowych praw dziekana/rektora. Hasła prywatnie, nie na GitHubie.
 
-### 4. Podłączenie proxy
+### 4. Odbiór przez gotowe proxy
 
 Po lokalnym PASS zgłosić w #266: SHA, port, status usług, health/version. Routing Nginx na port 18081 został już przygotowany (test konfiguracji i reload OK). Apache usuwa /test/ przed przekazaniem; /mc/ pozostaje na 18082. Nie trzeba czekać na prowadzącego. Dopóki backend studencki nie działa, /test/ może zwracać 502. Po uruchomieniu potwierdzić publiczny dostęp.
 
@@ -183,7 +183,7 @@ W przeglądarce: logowanie/wylogowanie, lista i szczegóły, odmowa dostępu, fo
 ### Wdrożenie i odbiór
 
 1. @Leucist i @kolyasiquez koordynują wspólną instalację w #217/#266. Nie uruchamiajcie konkurencyjnych instancji bez uzgodnienia. Sklonujcie prywatne repo z bezpiecznym dostępem (nie zapisujcie osobistych tokenów ani kluczy w miejscu współdzielonym).
-2. Uzgodnijcie port backendu i obsługę prefiksu /test/ z administratorem; port SSH nie jest portem aplikacji. Wdrożenie na znanym SHA dev, zgodnie z docs/shared-staging.md, DEBUG=False, odrębna baza, syntetyczny seed. Bez publikowania portu PostgreSQL na zewnątrz.
+2. Użyjcie uzgodnionego portu 18081 i prefiksu /test/; routing jest już gotowy. Port SSH nie jest portem aplikacji. Wdrożenie na znanym SHA dev, zgodnie z docs/shared-staging.md, DEBUG=False, odrębna baza, syntetyczny seed. Bez publikowania portu PostgreSQL na zewnątrz.
 3. Sprawdźcie HTTPS, static, formularze i CSRF, odrębne nazwy cookies, przekierowania, health i wersję. Nie zmieniajcie starej aplikacji ani uczelnianego proxy bez uzgodnienia.
 4. #246: niezależny odbiór na serwerze, zapis SHA i PASS/FAIL, GO/NO-GO do pokazu. Backup/restore i rollback.
 
