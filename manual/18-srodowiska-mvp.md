@@ -2,15 +2,15 @@
 
 **Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Aktualne przydziały i zakresy: [Co robić teraz](16-propozycje-zadan-po-audycie.md).
 
-**Stan repozytorium: 09.12.2026; kontrola VM: 08.12.2026.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
+**Stan repozytorium: 16.12.2026 po wspólnych testach.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
 
 ## Co istnieje
 
 | Środowisko | Sposób pracy | Aktualny status |
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
-| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Projekty, CRUD, wyszukiwanie, finanse i CSV na dev 14af05c; #246 do odbioru |
-| **Shared Staging** | Procedura w `docs/shared-staging.md` | Kontrola 08.12: katalog projektu pusty, Rootless Docker nieskonfigurowany; wdrożenie i odbiór przed nami (#266/#246) |
+| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Lokalny odbiór #293 na 46282d1: GO; aktualny dev 78bd23d, CI PASS |
+| **Shared Staging** | Procedura w `docs/shared-staging.md` | /test/mc/ działa na demo z lokalnymi poprawkami; odrębne /test/ wymaga potwierdzenia przez C (#266/#246) |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
 ## Local Dev
@@ -44,11 +44,11 @@ Używaj konfiguracji `APP_ENV=demo`, `DEBUG=False`. Seed kont działa wyłączni
 5. Wylogowanie i powtórna próba wejścia.
 6. F01: nowa fiszka, zapis do bazy, ponowny odczyt, odmowa cudzej fiszki.
 
-08.12 Paweł potwierdził w #217 lokalny Docker Demo na `a039c8d`, DEBUG=False: tworzenie/edycja projektu, ponowne logowanie i odmowa dla drugiego konta. Niezależna próba #269 potwierdziła jawny seed i rozłączne konta A/B. Nie zastępuje pełnego odbioru CRUD/F01 w #246. Obecne testy w [CI](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48176536586) potwierdzają budowę obrazu i podstawową dostępność, nie zastępują niezależnego odbioru punktów 3–6. Odbiór użytkowy: [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
+Niezależny lokalny raport [#293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293): 27/27 prób HTTP, 6 referencyjnych przypadków budżetu, zapis planu i wydatku, F01, 4 sesje/120 żądań bez mieszania i backup/restore. Raport dotyczy `46282d1`; nie zastępuje testu na serwerze. F02 nadal czeka na #263. Odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246), koordynacja [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217).
 
 ## Shared Staging — serwer testowy uczelni
 
-VM jest dostępna od 07.12; prowadzący przygotował konto wdrożeniowe, Docker i katalog projektu. Kontrola 08.12 wieczorem: katalog projektu jest pusty, usługa rootless Docker nie istnieje, a konto wdrożeniowe nie ma dostępu do systemowego gniazda Docker (zgodnie z założeniem). Do kontroli 09.12 brak zgłoszenia uruchomienia aplikacji na VM; lokalna próba F nie jest potwierdzeniem stagingu. Celem jest działające Demo na VM do 11.12, tak aby wszyscy studenci mogli testować przed wspólnym spotkaniem 16.12 o 12:00. Jeżeli wystąpi blokada, zgłoście ją od razu w #266; lokalny PASS nie zastępuje stagingu.
+16.12 wspólne testy wykonano na [instancji prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/), obecnie na syntetycznej bazie demo. Naprawiono lokalnie obsługę błędów i odczyt dla dziekana/rektora; uprawnienia operatorów uzupełniono. Lokalnych zmian nie ma jeszcze w dev. Odrębne /test/ jest zadaniem C; ostatni raport #293 wskazywał HTTP 503. Nie utożsamiamy obu środowisk. Zespół C potwierdza aktualny stan, SHA, logowanie i odbiór w #266/#246.
 
 | Parametr | Wartość |
 |---|---|
@@ -84,15 +84,11 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 3. Sprawdźcie HTTPS, static, formularze i CSRF, odrębne nazwy cookies, przekierowania, health i wersję. Nie zmieniajcie starej aplikacji ani uczelnianego proxy bez uzgodnienia.
 4. #246: niezależny odbiór na serwerze, zapis SHA i PASS/FAIL, GO/NO-GO do pokazu. Backup/restore i rollback.
 
-### Przygotowanie wspólnego testu 16.12, godz. 12:00
+### Retest po 16.12
 
-C/F udostępniają jedną wersję na VM do 11.12, konta testowe i osobne syntetyczne projekty/przypisania; dostęp do aplikacji przekazują prywatnie. Pozostali studenci nie potrzebują SSH do testów przeglądarkowych. Do 15.12 wszystkie grupy wykonują scenariusze z [planu testów](16-propozycje-zadan-po-audycie.md). Przed aktualizacją kopia zapasowa; 15.12 uzgodnić SHA i smoke. Nie resetować danych wspólnego środowiska w trakcie prób. Testy importu i restore przeprowadzać na izolowanych bazach, nie na bazie wspólnego stagingu. Na spotkaniu zwykła równoczesna praca kont, bez nieuzgodnionych testów obciążeniowych.
-
-### Co zgłosić w #266 do 11.12
-
-- SHA wdrożonego dev (`git rev-parse --short HEAD`), potwierdzenie trybu rootless (`docker info`), stan usług (`docker compose -f compose.yaml -f compose.demo.yaml ps`).
-- Wynik health/readiness i wersji lokalnie oraz przez proxy, logowanie i wylogowanie, static, formularz POST/CSRF. Podawać faktyczny wynik, nie tylko status CI.
-- Jeśli konfiguracja się nie powiedzie: krok, konkretny błąd i potrzebna pomoc; bez haseł, tokenów i całych plików .env. Nie kasować wolumenów i nie przechodzić na systemowego Dockera. #246 prowadzić lokalnie niezależnie.
+- /test/mc/: konto testowe, syntetyczny projekt, czas i wersja, PASS/FAIL/BLOCKED. Sprawdź listę, szczegóły, zapis i odmowę cudzych zasobów. Retest #296 i #299.
+- /test/: C potwierdza wdrożenie, SHA, rootless, health/readiness, static, formularz POST/CSRF i przekierowania. Zapis wyniku w #266/#246.
+- Nie resetować danych wspólnego środowiska; backup/restore i import na osobnej bazie. Bez haseł, tokenów i całych plików .env. Bez ingerencji w instancję drugiego zespołu.
 
 ### Dane testowe
 
