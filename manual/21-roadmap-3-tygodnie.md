@@ -7,10 +7,10 @@ Stan: 16 grudnia po testach A–F na /test/mc/. Demo syntetyczne działa z lokal
 | Orientacyjnie | Rezultat |
 |---|---|
 | 16.12 — wykonane | Wspólne testy A–F, lista problemów, lokalne poprawki dostępu. |
-| Najbliższe dni | Retest #296, naprawa #299, panel #300, uzgodnienie #301, F02 #263, role #120 i odbiór /test/. |
+| Najbliższe dni | Retest #296, naprawa #299, panel #300, uzgodnienie #301, F02 #263, role #120, wspólny UI #302, uruchomienie /test/ #266 i przygotowanie docelowej bazy #306. |
 | Po niezależnym odbiorze | #246 — decyzja GO/NO-GO do pokazu Działowi Nauki. |
 | Przed świętami | Podstawowy importer i CSV, uzgodnione operacje finansowe na dev; próba migracji w izolacji |
-| Początek stycznia | Kontrola migracji, SAML2, role PostgreSQL i odtwarzanie; środowisko UAT |
+| Początek stycznia | Kontrola migracji, SAML2, role PostgreSQL, odtwarzanie i pusta baza docelowa #306 po uzgodnieniu; środowisko UAT |
 | Około 15.01 | Zamknięcie uzgodnionego zakresu funkcji |
 | Druga połowa stycznia | Testy użytkownika, poprawki, bezpieczeństwo i dokumentacja |
 | 31.01 | Odbiór MVP i przekazanie aplikacji |
