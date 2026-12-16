@@ -13,12 +13,12 @@ nav:
   - Co robić teraz: 16-propozycje-zadan-po-audycie.md
   - Plan do 31 stycznia: 23-plan-do-31-stycznia.md
   - Zespoły A–F: 21-roadmap-3-tygodnie.md
+  - Środowiska i wdrożenie: 18-srodowiska-mvp.md
   - Dashboard i leaderboard: 19-dashboard-projektu.md
   - Bank propozycji: 17-bank-zadan-mvp.md
   - Informacje podstawowe:
       - Wprowadzenie: 20-informacje-podstawowe.md
       - Audyt funkcji legacy: 22-audyt-legacy-parity.md
-      - Środowiska i wdrożenie: 18-srodowiska-mvp.md
 markdown_extensions:
   - admonition
   - tables
