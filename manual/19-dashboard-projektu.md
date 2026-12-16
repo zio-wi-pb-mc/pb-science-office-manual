@@ -1,28 +1,26 @@
 # Dashboard projektu i leaderboard
 
-**Stan 09.12.2026:** `dev` = `14af05c`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/48176536586). #282 (filtr wydziału) na dev; #242/#244 zamknięte, #263 bez konfliktu i CI PASS. #280 poprawiony, CI PASS, bez konfliktu; nowy #284 (współbieżność edycji i planu), CI PASS. D: #259 po niezależnej próbie, #283 w review. F potwierdził lokalne Docker Demo 08.12. Kontrola VM 08.12: pusty katalog i brak rootless; nadal brak zgłoszenia uruchomienia stagingu.
+**Stan 16.12.2026 po wspólnych testach:** dev `78bd23d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/49726454704). Instancja prowadzącego [/test/mc/](https://nauka.pb.edu.pl/test/mc/) działa na danych syntetycznych. Zawiera lokalne poprawki, których nie ma jeszcze w dev. Odrębny [/test/](https://nauka.pb.edu.pl/test/) wymaga potwierdzenia przez C (ostatni raport [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293): HTTP 503).
 
-**16.12 (środa), 12:00: wspólne testy wszystkich zespołów na VM.** Do 11.12 uruchomienie, 11–15.12 próby grup, 15.12 wspólna wersja i smoke. [Scenariusze testowe](16-propozycje-zadan-po-audycie.md).
-
-## Stan produktu
+## Stan produktu po zajęciach
 
 | Obszar | Stan |
 |---|---|
-| Projekty | CRUD/ORM na dev, #284/#277 (współbieżność edycji i planu) CI PASS, review A. #246 czeka na odbiór. |
-| Finanse | #248–252 scalone; odbiór #214/#264 jeszcze przed nami. |
-| Wydziały | #273/#282 na dev; filtr HTML/JSON/CSV, poprawka zakresu BigAutoField. #276 do zamknięcia; mapowanie źródłowe nadal otwarte. |
-| Import | #259: niezależna próba F (104 testy PASS), korekta etykiety licznika. #283: raport próby na dumpie, CI PASS, zależy od #259. Finanse nadal nie są trwale importowane. |
-| F02 | #262/#268 scalone; #242/#244 zamknięte, 36/36 F02, raport 625 PASS/2 SKIP. #263 bez konfliktu, CI PASS, odbiór #245. |
-| Dostęp | #271/#270/#281 na dev; test cofnięcia dostępu do CSV i finansów; #181 nadal otwarte, #120/SAML2 w toku. |
-| F01 | #239 scalony, #238 zamknięte; #253 osobno. |
-| Wyszukiwanie i eksport | #257/#274/#282 scalone; dalsze raporty kwot #215. |
-| PostgreSQL | #247: oba pliki SQL dodane, CI PASS, konflikt z dev; sprawdzić aktualizację istniejącej bazy. |
-| Staging, SAML2 | **P0 — wdrożenie przed nami:** kontrola 08.12: pusty katalog i brak skonfigurowanego Rootless Docker. #217/#266 uruchomienie, #246 niezależny odbiór. F zgłosił lokalne Demo PASS (08.12); nie jest to staging. |
-| Backup/restore | #280/#279 poprawiony: 24 rekordy tabeli aplikacji przed/po, odczyt potwierdzony w raporcie; CI PASS, bez konfliktu. Końcowe review Macieja, #230 czeka na odbiór. |
+| Projekty | Odczyt działa na /test/mc/, formularz dodawania dostępny dla operatorów; zapisy i edycja do niezależnego retestu. [PR #284](https://github.com/zio-wi-pb-mc/pb-science-office/pull/284), [PR #291](https://github.com/zio-wi-pb-mc/pb-science-office/pull/291) scalone. |
+| Finanse | [#204](https://github.com/zio-wi-pb-mc/pb-science-office/issues/204) zamknięte po próbie lokalnej; [PR #287](https://github.com/zio-wi-pb-mc/pb-science-office/pull/287) otwarty z APPROVE. Raporty i CSV na dev ([PR #285](https://github.com/zio-wi-pb-mc/pb-science-office/pull/285)), testy zapisu na stagingu do powtórzenia. |
+| F01 | Lista ograniczona do właściciela; brak powiązania z projektem, do uzgodnienia. |
+| F02 | Model i walidacja na dev; [PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263) otwarty, [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298) gotowe scenariusze; BLOCKED na stagingu. |
+| Dostęp | Dwie role kierownika, operatorzy; lokalnie dodany odczyt dziekana/rektora. Docelowe role [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) otwarte. |
+| Import | [PR #259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) poprawiony, peer APPROVE; [PR #283](https://github.com/zio-wi-pb-mc/pb-science-office/pull/283) do integracji. Baza historyczna zachowana oddzielnie; spójność przypisań i sekwencji do audytu. |
+| Staging | /test/mc/ dostępny na demo; /test/ do odbioru przez C ([#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)). [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296) lokalnie naprawiony, niezależny retest otwarty. |
+| UX | Menu na małym ekranie nie działa według 3 raportów; niespójny wygląd i oznaczenia do poprawy. |
+| Backup/restore | [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293) lokalny odbiór GO, wspólny staging NO-GO w raporcie; [PR #280](https://github.com/zio-wi-pb-mc/pb-science-office/pull/280) i [PR #247](https://github.com/zio-wi-pb-mc/pb-science-office/pull/247) nadal otwarte. |
 
-**6 otwartych PR-ów (CI PASS dla aktualnych HEAD):** #247, #259, #263, #280, #283, #284. Konflikt: #247. #283 po #259; #280, #263 i #284 bez konfliktów. [Aktualna lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**10 otwartych PR-ów w chwili audytu:** #247, #259, #263, #280, #283, #286, #287, #290, #293, #295. [Bieżąca lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
-[Zadania i wykonawcy](16-propozycje-zadan-po-audycie.md)
+**Status odbioru:** GO do dalszych testów syntetycznych; brak formalnego GO do pokazu Działowi Nauki. [Wyniki R1–R6 i zadania](16-propozycje-zadan-po-audycie.md).
+
+**Punkty:** ostatnie formalne rozliczenie 07.12 pozostaje bez zmian. Wkład od 08.12 (w tym testy 16.12) wymaga oddzielnej weryfikacji #86; nie naliczamy punktów automatycznie.
 
 ## Contribution Leaderboard — 07.12
 
