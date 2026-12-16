@@ -29,6 +29,16 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 
 [#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302): F koordynuje z B jeden bazowy szablon Django, wspólne menu, CSS/JS, tabele, formularze i komunikaty; A dostosowuje finanse, E weryfikuje widoczność akcji, C zasoby i wdrożenie. Naprawa #299 w ramach tego samego rozwiązania. Bez nowego frameworka i sześciu osobnych projektów graficznych. Kryterium: wszystkie główne widoki spójne, działają przy 390/768/1440 px, brak martwych linków, niezależny retest na `/test/`.
 
+## Zespół C — konkretne zadania (priorytet P0)
+
+1. **Uruchomić i utrzymywać /test/** — [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) / PR #286. Port proponowany 18081 na loopback, do potwierdzenia przez prowadzącego; 18082 jest zarezerwowany dla /test/mc/. [Instrukcja krok po kroku](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku). Potwierdzić lokalny backend, przekazać port/SHA prowadzącemu, następnie potwierdzić HTTPS i oba adresy. Nie ingerować w /test/mc/.
+2. **Przygotować docelową bazę produkcyjną** — [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306). C: PostgreSQL, role, migracje, backup/restore, odrębne środowisko. D: importer i uzgodnienie danych. A: sumy i historia finansowa. E: zakresy dostępu. Najpierw pusta baza, po zatwierdzeniu miejsca przez prowadzącego; żadnych rzeczywistych danych ani testowych kont w produkcji.
+3. **Odbiór i utrzymanie** — [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) / #293, #295, #280, #247, #290. Po każdej aktualizacji /test/ zapisać SHA, wynik smoke i ewentualne blokady. Niezależny retest przez inną grupę. @Leucist i @kolyasiquez koordynują wdrożenie, @Grinnazar odbiór, @wersosn i @Maciek-Sawicki backup/restore; role i migracje z D/A. 
+
+## Zasada szybkiej naprawy błędów
+
+Kto znajdzie prosty błąd, sprawdza czy istnieje Issue, zakłada je jeśli nie ma, przypisuje się i od razu naprawia (także w module innego zespołu). Nie trzeba czekać na autora modułu ani na kolejne zajęcia. Krótki opis: URL, rola, kroki, oczekiwany/rzeczywisty wynik. Mała poprawka w osobnej gałęzi, test regresji lub dowód odtworzenia przed/po, PR powiązany z Issue, niezależne review, zielone CI, merge przez studenta i retest po wdrożeniu. Nie otwieramy kilku PR-ów do tego samego błędu. Większe zmiany, uprawnienia, finanse, migracje i decyzje biznesowe uzgadniamy z właścicielami obszarów. Nie naprawiamy błędów przez obchodzenie autoryzacji lub edycję wspólnej bazy.
+
 ## Zadania A–F na najbliższe dni
 
 | Zespół | Priorytet i zadanie | Kryterium odbioru |
