@@ -14,6 +14,8 @@
 - **P2** [#307](https://github.com/zio-wi-pb-mc/pb-science-office/issues/307): kolumna wydziału; [#304](https://github.com/zio-wi-pb-mc/pb-science-office/issues/304) (duplikat [#305](https://github.com/zio-wi-pb-mc/pb-science-office/issues/305)): automatyczne filtrowanie. Małe naprawy w ramach wspólnego UI [#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302).
 - [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięte jako dokumentacja. Wdrożenie ról to nowe zadanie [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311), koordynuje E z F/A; niezależne testy [#310](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310). Nie uznawać lokalnego odczytu /test/mc/ za implementację w dev.
 
+Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfiguracji i reload OK). C może uruchomić backend bez oczekiwania na zmianę proxy. Publiczny dostęp potwierdzić po uruchomieniu aplikacji; lokalny backend `/test/mc/` jest ready.
+
 ## Stan produktu po zajęciach
 
 | Obszar | Stan |
