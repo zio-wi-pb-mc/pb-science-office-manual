@@ -8,6 +8,8 @@
 
 **Jeden produkt, jeden interfejs.** [#302 — wspólny layout i nawigacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302) koordynuje F z B, A dostosowuje finanse, E sprawdza role, C wdrożenie. C odpowiada za studenckie `/test/`, prowadzący za niezależny odbiór `/test/mc/`. W swoich Issues podajcie wykonawcę, następny krok i blokadę, jeśli jest. Nie czekajcie na kolejne zajęcia.
 
+**C — dwa pilne zadania:** [uruchomienie /test/ krok po kroku](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku) ([#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)) i [przygotowanie docelowej bazy PostgreSQL](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306). Proste błędy: Issue → samodzielna naprawa → review/CI → merge → retest; można poprawiać także cudzy moduł.
+
 ## Po wspólnych testach 16 grudnia
 
 - Retest na [instancji testowej prowadzącego](https://nauka.pb.edu.pl/test/mc/). Dane syntetyczne, konta przekazane prywatnie.
