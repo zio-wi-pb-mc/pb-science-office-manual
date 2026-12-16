@@ -4,6 +4,8 @@
 
 **Stan 16.12.2026 po wspólnych testach:** dev `78bd23d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/49726454704). Instancja prowadzącego [/test/mc/](https://nauka.pb.edu.pl/test/mc/) działa na danych syntetycznych. Zawiera lokalne poprawki, których nie ma jeszcze w dev. Odrębny [/test/](https://nauka.pb.edu.pl/test/) wymaga potwierdzenia przez C (ostatni raport [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293): HTTP 503).
 
+Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfiguracji i reload OK). C może uruchomić backend bez oczekiwania na zmianę proxy. Publiczny dostęp potwierdzić po uruchomieniu aplikacji; lokalny backend `/test/mc/` jest ready.
+
 ## Najbliższe dni — praca samodzielna
 
 **Jeden produkt, jeden interfejs.** [#302 — wspólny layout i nawigacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302) koordynuje F z B, A dostosowuje finanse, E sprawdza role, C wdrożenie. C odpowiada za studenckie `/test/`, prowadzący za niezależny odbiór `/test/mc/`. W swoich Issues podajcie wykonawcę, następny krok i blokadę, jeśli jest. Nie czekajcie na kolejne zajęcia.
