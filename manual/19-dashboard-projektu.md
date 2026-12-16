@@ -18,6 +18,8 @@
 
 **10 otwartych PR-ów w chwili audytu:** #247, #259, #263, #280, #283, #286, #287, #290, #293, #295. [Bieżąca lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
+**Nowe zgłoszenia:** [#299 — menu i paginacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/299) · [#300 — panel przypisań](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300) · [#301 — proces F01](https://github.com/zio-wi-pb-mc/pb-science-office/issues/301).
+
 **Status odbioru:** GO do dalszych testów syntetycznych; brak formalnego GO do pokazu Działowi Nauki. [Wyniki R1–R6 i zadania](16-propozycje-zadan-po-audycie.md).
 
 **Punkty:** ostatnie formalne rozliczenie 07.12 pozostaje bez zmian. Wkład od 08.12 (w tym testy 16.12) wymaga oddzielnej weryfikacji #86; nie naliczamy punktów automatycznie.
