@@ -25,6 +25,14 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 - #300: E/F sprawdza istniejący panel Django admin, jawne uprawnienia i dodanie/cofnięcie przypisania zamiast edycji w miejscu. Nie nadawać superuser.
 - #301: B/E/F uzgadnia proces fiszki, właściciela i powiązanie z projektem przed implementacją.
 
+## Nowe wyniki testów — 16.12, kolejna aktualizacja
+
+- **P0** [#309](https://github.com/zio-wi-pb-mc/pb-science-office/issues/309): drugi zapis planu z inną kwotą daje mylący sukces. A/F: odróżnić konflikt od identycznego ponowienia, test dwóch kart i PostgreSQL; sprawdzić również klucze operacji.
+- **P1** [#308](https://github.com/zio-wi-pb-mc/pb-science-office/issues/308): kategoria spoza planu przy finansowaniu z rezerwy — A/F sprawdzają zgodność formularza, usługi i reguły finansowej, test kwoty, narzutów, salda oraz storna.
+- **P1** [#303](https://github.com/zio-wi-pb-mc/pb-science-office/issues/303): kolizja klucza po zmianie roku projektu; F/D, nie zmieniać istniejących kluczy bez kontroli powiązań.
+- **P2** [#307](https://github.com/zio-wi-pb-mc/pb-science-office/issues/307): kolumna wydziału; [#304](https://github.com/zio-wi-pb-mc/pb-science-office/issues/304) (duplikat [#305](https://github.com/zio-wi-pb-mc/pb-science-office/issues/305)): automatyczne filtrowanie. Małe naprawy w ramach wspólnego UI [#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302).
+- [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięte jako dokumentacja. Wdrożenie ról to nowe zadanie [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311), koordynuje E z F/A; niezależne testy [#310](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310). Nie uznawać lokalnego odczytu /test/mc/ za implementację w dev.
+
 ## Wspólny interfejs — priorytet P0
 
 [#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302): F koordynuje z B jeden bazowy szablon Django, wspólne menu, CSS/JS, tabele, formularze i komunikaty; A dostosowuje finanse, E weryfikuje widoczność akcji, C zasoby i wdrożenie. Naprawa #299 w ramach tego samego rozwiązania. Bez nowego frameworka i sześciu osobnych projektów graficznych. Kryterium: wszystkie główne widoki spójne, działają przy 390/768/1440 px, brak martwych linków, niezależny retest na `/test/`.
