@@ -1,8 +1,15 @@
-# Co robić teraz — po testach 16 grudnia
+# Co robić teraz
 
-**Stan 16.12.2026 po wspólnych testach:** dev `78bd23d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/49726454704). Instancja prowadzącego [/test/mc/](https://nauka.pb.edu.pl/test/mc/) działa na danych syntetycznych. Zawiera lokalne poprawki, których nie ma jeszcze w dev. Odrębny [/test/](https://nauka.pb.edu.pl/test/) wymaga potwierdzenia przez C (ostatni raport [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293): HTTP 503).
+**Stan 21.12.2026:** dev `8a96c17`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/50801460852). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
 
-## Najpierw retest i naprawy
+## Aktualizacja 21 grudnia
+
+- **F:** [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) — filtrowanie, kolumna wydziału i powrót z zachowaniem kontekstu (#304/#305/#307/#312); CI PASS, poprawka czyszczenia filtrów po review, następnie retest w przeglądarce. Nie zamyka #302.
+- **B/E/F:** [#316](https://github.com/zio-wi-pb-mc/pb-science-office/issues/316) — uzgodnić powiązanie F01 z projektem; [#317](https://github.com/zio-wi-pb-mc/pb-science-office/issues/317) — uzgodnić wspólny interfejs formularzy; #298 — scenariusze F02 po merge #263.
+- **E/F:** [#313](https://github.com/zio-wi-pb-mc/pb-science-office/issues/313) — odtwarzalne uprawnienia grup; [#314](https://github.com/zio-wi-pb-mc/pb-science-office/issues/314) — start aplikacji kieruje do dashboardu/logowania.
+- **C:** #286 i #280 scalone, #266 i #279 zamknięte. Powtórzyć niezależny odbiór #246 na /test/ (nie tylko lokalne Demo); #230 formalnie otwarte.
+
+## Najpierw retest i naprawy (wyniki 16 grudnia)
 
 Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. Konfiguracja zmieniała się podczas prób; wyniki z różnych momentów nie są bezpośrednio porównywalne.
 
@@ -16,7 +23,7 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 | Nawigacja | Trzy niezależne raporty o niedziałającym menu na węższym ekranie; priorytet naprawy. |
 | F02 | Scenariusze [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298) gotowe, widoki [PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263) niescalone; testy stagingowe BLOCKED do wdrożenia. |
 
-Źródła wyników: [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298), [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296), [#297](https://github.com/zio-wi-pb-mc/pb-science-office/issues/297), [#292](https://github.com/zio-wi-pb-mc/pb-science-office/issues/292). Poprawki serwerowe do obsługi błędów i ról nie są jeszcze częścią dev. To odbiór studencki, nie odbiór Działu Nauki.
+Źródła wyników: [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298), [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296), [#297](https://github.com/zio-wi-pb-mc/pb-science-office/issues/297), [#292](https://github.com/zio-wi-pb-mc/pb-science-office/issues/292). Część poprawek obsługi błędów weszła do dev w #286; docelowe role nadal wymagają #311/#313. To odbiór studencki, nie odbiór Działu Nauki.
 
 ## Nowe zgłoszenia po testach
 
@@ -39,7 +46,7 @@ Na wspólnych zajęciach sprawdzaliśmy R1–R6 w dwóch mieszanych zespołach. 
 
 ## Zespół C — konkretne zadania (priorytet P0)
 
-1. **Uruchomić i utrzymywać /test/** — [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) / PR #286. Port 18081 na loopback, routing gotowy; 18082 jest zarezerwowany dla /test/mc/. [Instrukcja krok po kroku](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku). Uruchomić lokalny backend, potwierdzić SHA i health/version, następnie HTTPS i oba adresy; nie trzeba czekać na zmianę proxy. Nie ingerować w /test/mc/.
+1. **Utrzymywać /test/ i wykonać odbiór #246** — #266/#286 zakończone. Zgłoszono smoke PASS na `d008a8e`; kolejny krok: aktualizacja na uzgodniony zielony SHA dev, test niezależny i GO/NO-GO. [Instrukcja utrzymania](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku). Nie ingerować w /test/mc/.
 2. **Przygotować docelową bazę produkcyjną** — [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306). C: PostgreSQL, role, migracje, backup/restore, odrębne środowisko. D: importer i uzgodnienie danych. A: sumy i historia finansowa. E: zakresy dostępu. Najpierw pusta baza, po zatwierdzeniu miejsca przez prowadzącego; żadnych rzeczywistych danych ani testowych kont w produkcji.
 3. **Odbiór i utrzymanie** — [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) / #293, #295, #280, #247, #290. Po każdej aktualizacji /test/ zapisać SHA, wynik smoke i ewentualne blokady. Niezależny retest przez inną grupę. @Leucist i @kolyasiquez koordynują wdrożenie, @Grinnazar odbiór, @wersosn i @Maciek-Sawicki backup/restore; role i migracje z D/A. 
 
@@ -53,7 +60,7 @@ Kto znajdzie prosty błąd, sprawdza czy istnieje Issue, zakłada je jeśli nie 
 |---|---|---|
 | A | [#264](https://github.com/zio-wi-pb-mc/pb-science-office/issues/264) / [PR #287](https://github.com/zio-wi-pb-mc/pb-science-office/pull/287), [#214](https://github.com/zio-wi-pb-mc/pb-science-office/issues/214), [PR #290](https://github.com/zio-wi-pb-mc/pb-science-office/pull/290) — finanse; [#204](https://github.com/zio-wi-pb-mc/pb-science-office/issues/204) zamknięte po lokalnej próbie. | Plan, rezerwacja, wydatek, storno, saldo i raport na danych syntetycznych; oczekiwane kwoty przed testem. B/F powtarzają. |
 | B | [PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263) i [#245](https://github.com/zio-wi-pb-mc/pb-science-office/issues/245) — F02; [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298) — 10 scenariuszy; [#253](https://github.com/zio-wi-pb-mc/pb-science-office/issues/253) — niestabilny test F01. Wspólnie z F naprawa nawigacji. | Review, zielone CI, merge autora, test F01/F02 po wdrożeniu; poprawne menu na wąskim ekranie. |
-| C | [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) / [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286), [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) / [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293), [#294](https://github.com/zio-wi-pb-mc/pb-science-office/issues/294) / [PR #295](https://github.com/zio-wi-pb-mc/pb-science-office/pull/295), [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296). | Potwierdzić /test/ niezależnie od /test/mc/, SHA, health, proxy, sesje, CSRF, retest 403/404/500. Backup/restore na osobnej bazie ([PR #280](https://github.com/zio-wi-pb-mc/pb-science-office/pull/280)). |
+| C | [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) / [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286), [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) / [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293), [#294](https://github.com/zio-wi-pb-mc/pb-science-office/issues/294) / [PR #295](https://github.com/zio-wi-pb-mc/pb-science-office/pull/295), [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296). | Wdrożenie #266 zakończone; niezależnie powtórzyć #246, health, proxy, sesje, CSRF, retest 403/404/500. Odbiór backup/restore scalony ([PR #280](https://github.com/zio-wi-pb-mc/pb-science-office/pull/280)). |
 | D | [PR #259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) po poprawce i APPROVE F, [PR #283](https://github.com/zio-wi-pb-mc/pb-science-office/pull/283) / [#265](https://github.com/zio-wi-pb-mc/pb-science-office/issues/265), [#297](https://github.com/zio-wi-pb-mc/pb-science-office/issues/297). | Drugi import bez duplikatów, zgodność kluczy przypisań i sekwencji PostgreSQL, jawne odrzucenia; nie dotykać wspólnej bazy. |
 | E | [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311), [#310](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310), [#181](https://github.com/zio-wi-pb-mc/pb-science-office/issues/181), [#249](https://github.com/zio-wi-pb-mc/pb-science-office/issues/249) — docelowe role, izolacja, uzgodnienie F01. | Dziekan: właściwy wydział; rektor: zakres uzgodniony; bez nadawania roli admin/kierownik. Testy HTML/JSON/CSV/raportów, zmiana wydziału, cofnięcie dostępu i blokada zapisu. |
 | F | [#292](https://github.com/zio-wi-pb-mc/pb-science-office/issues/292), [#213](https://github.com/zio-wi-pb-mc/pb-science-office/issues/213), [#275](https://github.com/zio-wi-pb-mc/pb-science-office/issues/275), [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296) — integracja, nawigacja, projekty. [PR #284](https://github.com/zio-wi-pb-mc/pb-science-office/pull/284) i [PR #291](https://github.com/zio-wi-pb-mc/pb-science-office/pull/291) na dev. | Trwałość tworzenia i edycji, zgodność filtrów i eksportu, testy A/E. Archiwizacja/przywracanie do decyzji z Działem Nauki, nie twarde kasowanie. |
@@ -62,7 +69,7 @@ Kto znajdzie prosty błąd, sprawdza czy istnieje Issue, zakłada je jeśli nie 
 
 - A: @dperkowski, @Olinda-M, @mielonxd — odbiór finansów i raportów.
 - B: @Hackeristi — domknięcie #263; @Zapsiu — odbiór #245; @patrycjachocko — scenariusze #298; @karichil i @Camed — F01/F02, walidacja i UX.
-- C: @Leucist i @kolyasiquez — /test/ i #286; @Grinnazar — #293/#295; @wersosn i @Maciek-Sawicki — #280 i odtwarzanie.
+- C: @Leucist i @kolyasiquez — utrzymanie /test/; @Grinnazar — #293/#295; @wersosn i @Maciek-Sawicki — #280 i odtwarzanie.
 - D: @TS40 — #259; @Orangunio — #283/#297, kontrola danych.
 - E: @CzaroAmaro, @Emili-d, @michalborawski — wdrożenie ról #311, testy #310 i odbiór z F; SAML2 #249 osobno.
 - F: @Pawelkoz201 — #296/#292, koordynacja; @lukaszbondar1, @Patryk-Bura, @NacomiTagiera — wspólna weryfikacja filtrów, edycji, przypisań i regresji.

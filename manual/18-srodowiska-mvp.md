@@ -2,15 +2,15 @@
 
 **Cel ZIO:** do **31 stycznia 2027 r.** aplikacja ma być **wdrożona, przetestowana i odebrana przez Dział Nauki**. Aktualne przydziały i zakresy: [Co robić teraz](16-propozycje-zadan-po-audycie.md).
 
-**Stan repozytorium: 16.12.2026 po wspólnych testach.** [PR #193](https://github.com/zio-wi-pb-mc/pb-science-office/pull/193) (Docker Demo), [PR #188](https://github.com/zio-wi-pb-mc/pb-science-office/pull/188) (procedura Shared Staging) i [PR #207](https://github.com/zio-wi-pb-mc/pb-science-office/pull/207) (bezpieczny seed kont) są scalone do `dev`.
+**Stan 21.12.2026:** dev `8a96c17`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/50801460852). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
 
 ## Co istnieje
 
 | Środowisko | Sposób pracy | Aktualny status |
 |---|---|---|
 | **Local Dev** | Docker Compose, Django, PostgreSQL, lokalny kod | CI i testy aplikacji przechodzą |
-| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Lokalny odbiór #293 na 46282d1: GO; aktualny dev 78bd23d, CI PASS |
-| **Shared Staging** | Procedura w `docs/shared-staging.md` | /test/mc/ działa na demo z lokalnymi poprawkami; odrębne /test/ wymaga potwierdzenia przez C (#266/#246) |
+| **Local Demo** | `compose.demo.yaml`, Gunicorn, `DEBUG=False`, migracje przy starcie | Lokalny odbiór #293 na 46282d1: GO; aktualny dev 8a96c17, CI PASS |
+| **Shared Staging** | Procedura w `docs/shared-staging.md` | /test/ wdrożony według raportu #266; niezależny odbiór #246 otwarty; /test/mc/ odrębne |
 | **Docelowe wdrożenie** | Uzgodniona infrastruktura, użytkownicy, backup/restore | Wymaga odbioru bezpieczeństwa i uzgodnienia dostępu produkcyjnego |
 
 ## Local Dev
@@ -48,7 +48,7 @@ Niezależny lokalny raport [#293](https://github.com/zio-wi-pb-mc/pb-science-off
 
 ## Shared Staging — serwer testowy uczelni
 
-16.12 wspólne testy wykonano na [instancji prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/), obecnie na syntetycznej bazie demo. Naprawiono lokalnie obsługę błędów i odczyt dla dziekana/rektora; uprawnienia operatorów uzupełniono. Lokalnych zmian nie ma jeszcze w dev. Odrębne /test/ jest zadaniem C; ostatni raport #293 wskazywał HTTP 503. Nie utożsamiamy obu środowisk. Zespół C potwierdza aktualny stan, SHA, logowanie i odbiór w #266/#246.
+16.12 testy prowadzono na /test/mc/. 18.12 C uruchomił odrębny /test/ (zgłoszony SHA `d008a8e`, lokalne i publiczne readiness/version, statyka, logowanie i izolacja A/B PASS w raporcie #266/#286). Odbiór #246 na serwerze pozostaje otwarty; nie jest to potwierdzenie bieżącej dostępności ani odbiór produkcyjny.
 
 | Parametr | Wartość |
 |---|---|
@@ -59,7 +59,7 @@ Niezależny lokalny raport [#293](https://github.com/zio-wi-pb-mc/pb-science-off
 | RAM / swap | 3,3 GiB / 2 GiB |
 | Dysk | ok. 48 GB wolnego miejsca w momencie przygotowania |
 | Katalog projektu | `/opt/pb-science-office` |
-| Docker | zainstalowany; Rootless Docker do konfiguracji przez studentów |
+| Docker | Rootless Docker uruchomiony wg raportu C |
 
 Hasło otrzymali przede wszystkim liderzy zespołów A–F i wyznaczeni wykonawcy. Login i hasło przekazuje prowadzący prywatnie (USOS). Szczegóły połączenia dla członków projektu: [#217](https://github.com/zio-wi-pb-mc/pb-science-office/issues/217). Nie publikujcie haseł ani nie przekazujcie ich innym bez uzgodnienia z prowadzącym. Nie zmieniajcie samodzielnie hasła wspólnego konta. Prowadzący ma sudo; jeżeli potrzebne są dodatkowe pakiety lub zmiany systemowe, zgłoście je.
 
@@ -79,11 +79,11 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 
 ### Dwie niezależne instancje
 
-`/test/` — środowisko studenckie, wdrożenia przez C po uzgodnieniu z F; `/test/mc/` — środowisko odbioru prowadzącego. Obie instancje mogą działać jednocześnie, ale potrzebują osobnych backendów, projektów Compose, wolumenów, baz, sekretów, nazw i ścieżek cookies. Routing na 18081 jest już przygotowany; C potwierdza lokalny health/version i dostęp przez proxy w #266. Testujemy oba adresy, odrębne sesje, CSRF, statykę i brak ingerencji między instancjami. Wspólny origin nie stanowi granicy bezpieczeństwa: tylko dane syntetyczne, bez kont produkcyjnych.
+`/test/` — środowisko studenckie, wdrożenia przez C po uzgodnieniu z F; `/test/mc/` — środowisko odbioru prowadzącego. Obie instancje mogą działać jednocześnie, ale potrzebują osobnych backendów, projektów Compose, wolumenów, baz, sekretów, nazw i ścieżek cookies. Routing na 18081 jest już przygotowany; C raportował lokalny i publiczny health/version w #266; kolejne wdrożenia raportować w #246. Testujemy oba adresy, odrębne sesje, CSRF, statykę i brak ingerencji między instancjami. Wspólny origin nie stanowi granicy bezpieczeństwa: tylko dane syntetyczne, bez kont produkcyjnych.
 
 ## Zespol C — uruchomienie /test/ krok po kroku
 
-**Aktualizacja 16.12:** Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfiguracji i reload OK). C może uruchomić backend bez oczekiwania na zmianę proxy. Publiczny dostęp potwierdzić po uruchomieniu aplikacji; lokalny backend `/test/mc/` jest ready.
+**Aktualizacja 21.12:** #286 scalony, #266 zamknięte. Poniższe kroki są instrukcją odtworzenia/utrzymania działającego środowiska; nie wykonuj ponownie pierwszej instalacji ani seed na istniejącej bazie.
 
 **Wykonawcy:** @Leucist i @kolyasiquez — wdrożenie; @Grinnazar — niezależny odbiór; @wersosn i @Maciek-Sawicki — backup/restore. Koordynacja w [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266), odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246).
 
@@ -91,7 +91,7 @@ Użyjcie ustawień kontekstu i zmiennych podanych przez instalator. W `docker in
 
 - Zalogować się na przekazane konto wdrożeniowe, nie na konto prowadzącego. Repo: `/opt/pb-science-office`. Potwierdzić Rootless Docker; instrukcja wyżej. Sprawdzić dostępne RAM/dysk oraz zajęte porty (`free -h`, `df -h`, `ss -ltn`). VM jest współdzielona; nie zatrzymywać innych usług.
 - Port **18081**, bind `127.0.0.1` — routing przygotowany przez prowadzącego; sprawdzić dostępność przed startem. **18082 należy do /test/mc/**. Nie zmieniać reverse proxy samodzielnie.
-- Zatwierdzony SHA z zielonym CI. #286 dostarcza `compose.staging.yaml`; jeśli nadal nie jest scalony, zakończyć review/merge przez autora albo uzgodnić test konkretnego SHA gałęzi w #266. Nie wdrażać nieokreślonej mieszanki zmian.
+- Zatwierdzony SHA z zielonym CI. #286 dostarcza `compose.staging.yaml`; PR jest scalony do dev; wybierz uzgodniony SHA po zielonym CI. Nie wdrażać nieokreślonej mieszanki zmian.
 
 ```bash
 cd /opt/pb-science-office
@@ -190,7 +190,7 @@ W przeglądarce: logowanie/wylogowanie, lista i szczegóły, odmowa dostępu, fo
 ### Retest po 16.12
 
 - /test/mc/: konto testowe, syntetyczny projekt, czas i wersja, PASS/FAIL/BLOCKED. Sprawdź listę, szczegóły, zapis i odmowę cudzych zasobów. Retest #296 i #299.
-- /test/: C potwierdza wdrożenie, SHA, rootless, health/readiness, static, formularz POST/CSRF i przekierowania. Zapis wyniku w #266/#246.
+- /test/: powtórzyć niezależnie health/readiness, SHA, static, formularz POST/CSRF i przekierowania. Zapis wyniku w #246.
 - Nie resetować danych wspólnego środowiska; backup/restore i import na osobnej bazie. Bez haseł, tokenów i całych plików .env. Bez ingerencji w instancję drugiego zespołu.
 
 ### Dane testowe
@@ -199,7 +199,7 @@ Pierwszy pokaz na danych syntetycznych. Zespół D może wykorzystać udostępni
 
 ## Backup/restore i role bazy
 
-#280/#279: raport uzupełniony o liczby rekordów (24 rekordy aplikacji przed/po) i odczyt danych; CI PASS, bez konfliktu; końcowe review Macieja, #230 jeszcze otwarte. #247: rozdzielenie ról PostgreSQL, CI PASS, konflikt z dev; przed użyciem istniejących danych sprawdzić bezpieczną aktualizację wolumenu i odbiór. Nie kasować bazy w celu rozwiązania problemu inicjalizacji ról.
+#280/#279: raport scalony 21.12 (PASS z uwagami, odtworzono 24 rekordy aplikacji po usunięciu 4 w źródle; sprawdzono odmowę restore przy złej sumie SHA-256). Nie testowano realnego nadpisania głównej bazy. #230 formalnie otwarte. #247/#290 nadal otwarte. Wspólne Demo używa APP_ENV=demo — nie stosować `--force-main` na wspólnej bazie. Nie kasować bazy w celu rozwiązania problemu inicjalizacji ról.
 
 ## Logowanie uczelniane
 

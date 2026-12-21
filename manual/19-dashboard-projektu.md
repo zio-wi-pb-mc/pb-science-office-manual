@@ -1,12 +1,18 @@
 # Dashboard projektu i leaderboard
 
-**Stan 16.12.2026 po wspólnych testach:** dev `78bd23d`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/49726454704). Instancja prowadzącego [/test/mc/](https://nauka.pb.edu.pl/test/mc/) działa na danych syntetycznych. Zawiera lokalne poprawki, których nie ma jeszcze w dev. Odrębny [/test/](https://nauka.pb.edu.pl/test/) wymaga potwierdzenia przez C (ostatni raport [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293): HTTP 503).
+**Stan 21.12.2026:** dev `8a96c17`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/50801460852). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
 
 **Priorytet P0:** [#302 — jeden spójny interfejs](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302). F/B wspólny layout, A finanse, E role, C wdrożenie.
 
-**C — P0:** [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266) uruchomienie /test/ ([instrukcja](18-srodowiska-mvp.md#zespol-c-uruchomienie-test-krok-po-kroku)), [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306) przygotowanie docelowej bazy. Proste błędy naprawiamy samodzielnie przez Issue/PR, niezależnie od grupy, po review i CI.
+**C — P0:** [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) niezależny odbiór /test/, [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306) docelowa baza. #266/#286 i #279/#280 zakończone.
 
-## Nowe wyniki testów — 16.12, kolejna aktualizacja
+## Nowe zadania — 21.12
+
+- **F:** [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) — filtrowanie, kolumna wydziału i powrót z zachowaniem kontekstu (#304/#305/#307/#312); CI PASS, poprawka czyszczenia filtrów po review, następnie retest w przeglądarce. Nie zamyka #302.
+- **B/E/F:** [#316](https://github.com/zio-wi-pb-mc/pb-science-office/issues/316) — uzgodnić powiązanie F01 z projektem; [#317](https://github.com/zio-wi-pb-mc/pb-science-office/issues/317) — uzgodnić wspólny interfejs formularzy; #298 — scenariusze F02 po merge #263.
+- **E/F:** [#313](https://github.com/zio-wi-pb-mc/pb-science-office/issues/313) — odtwarzalne uprawnienia grup; [#314](https://github.com/zio-wi-pb-mc/pb-science-office/issues/314) — start aplikacji kieruje do dashboardu/logowania.
+
+## Wyniki testów — 16.12
 
 - **P0** [#309](https://github.com/zio-wi-pb-mc/pb-science-office/issues/309): drugi zapis planu z inną kwotą daje mylący sukces. A/F: odróżnić konflikt od identycznego ponowienia, test dwóch kart i PostgreSQL; sprawdzić również klucze operacji.
 - **P1** [#308](https://github.com/zio-wi-pb-mc/pb-science-office/issues/308): kategoria spoza planu przy finansowaniu z rezerwy — A/F sprawdzają zgodność formularza, usługi i reguły finansowej, test kwoty, narzutów, salda oraz storna.
@@ -14,7 +20,7 @@
 - **P2** [#307](https://github.com/zio-wi-pb-mc/pb-science-office/issues/307): kolumna wydziału; [#304](https://github.com/zio-wi-pb-mc/pb-science-office/issues/304) (duplikat [#305](https://github.com/zio-wi-pb-mc/pb-science-office/issues/305)): automatyczne filtrowanie. Małe naprawy w ramach wspólnego UI [#302](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302).
 - [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięte jako dokumentacja. Wdrożenie ról to nowe zadanie [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311), koordynuje E z F/A; niezależne testy [#310](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310). Nie uznawać lokalnego odczytu /test/mc/ za implementację w dev.
 
-Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfiguracji i reload OK). C może uruchomić backend bez oczekiwania na zmianę proxy. Publiczny dostęp potwierdzić po uruchomieniu aplikacji; lokalny backend `/test/mc/` jest ready.
+/test/ jest uruchomione według raportu C. Nie wdrażamy bez uzgodnienia: najpierw zielone CI, backup, jawny SHA, smoke i niezależny retest.
 
 ## Stan produktu po zajęciach
 
@@ -26,11 +32,11 @@ Routing Nginx dla `/test/` na port 18081 został przygotowany 16.12 (test konfig
 | F02 | Model i walidacja na dev; [PR #263](https://github.com/zio-wi-pb-mc/pb-science-office/pull/263) otwarty, [#298](https://github.com/zio-wi-pb-mc/pb-science-office/issues/298) gotowe scenariusze; BLOCKED na stagingu. |
 | Dostęp | Dwie role kierownika, operatorzy; lokalnie dodany odczyt dziekana/rektora. Macierz [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięta; implementacja [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311) otwarta. |
 | Import | [PR #259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) poprawiony, peer APPROVE; [PR #283](https://github.com/zio-wi-pb-mc/pb-science-office/pull/283) do integracji. Baza historyczna zachowana oddzielnie; spójność przypisań i sekwencji do audytu. |
-| Staging | /test/mc/ dostępny na demo; /test/ do odbioru przez C ([#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)). [#296](https://github.com/zio-wi-pb-mc/pb-science-office/issues/296) lokalnie naprawiony, niezależny retest otwarty. |
-| UX | Menu na małym ekranie nie działa według 3 raportów; niespójny wygląd i oznaczenia do poprawy. |
-| Backup/restore | [PR #293](https://github.com/zio-wi-pb-mc/pb-science-office/pull/293) lokalny odbiór GO, wspólny staging NO-GO w raporcie; [PR #280](https://github.com/zio-wi-pb-mc/pb-science-office/pull/280) i [PR #247](https://github.com/zio-wi-pb-mc/pb-science-office/pull/247) nadal otwarte. |
+| Staging | /test/ zgłoszony jako działający (18.12, smoke PASS, `d008a8e`); #266 zamknięte, #286 scalony. #246 — niezależny odbiór serwera nadal otwarty. /test/mc/ niezależne. |
+| UX | #315 w review (CI PASS); menu na małym ekranie i wspólny layout #302 nadal do poprawy. |
+| Backup/restore | #280 scalony 21.12, #279 zamknięte (PASS z uwagami, osobna baza); #230 nadal otwarte. #247/#290 otwarte. |
 
-**10 otwartych PR-ów w chwili audytu:** #247, #259, #263, #280, #283, #286, #287, #290, #293, #295. [Bieżąca lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**9 otwartych PR-ów w chwili audytu:** #247, #259, #263, #283, #287, #290, #293, #295, #315. [Bieżąca lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 **Nowe zgłoszenia:** [#299 — menu i paginacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/299) · [#300 — panel przypisań](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300) · [#301 — proces F01](https://github.com/zio-wi-pb-mc/pb-science-office/issues/301).
 
