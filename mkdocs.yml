@@ -21,6 +21,8 @@ nav:
       - Audyt funkcji legacy: 22-audyt-legacy-parity.md
 markdown_extensions:
   - admonition
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - tables
   - toc:
       permalink: true
