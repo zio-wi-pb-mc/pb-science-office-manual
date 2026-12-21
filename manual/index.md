@@ -7,6 +7,24 @@
 !!! warning "Uwaga: strona główna /test/"
     Prowadzący potwierdził 21.12, że wejście na `/test/` nadal wyświetla techniczny JSON zamiast aplikacji. Naprawa: [#314](https://github.com/zio-wi-pb-mc/pb-science-office/issues/314). Do czasu poprawki można wejść bezpośrednio na [stronę logowania](https://nauka.pb.edu.pl/test/accounts/login/).
 
+## Zadania do przejęcia — bez wykonawcy (21.12)
+
+**Masz wolne moce? Wybierz jedno zgłoszenie z poniższej listy, przypisz się jako Assignee i zacznij pracę.** Można działać poza swoim zespołem; przy zmianach finansów, uprawnień i infrastruktury najpierw uzgodnij rozwiązanie z opiekunem modułu.
+
+- [ ] **P0 · [#309 — drugi zapis planu pokazuje mylący sukces](https://github.com/zio-wi-pb-mc/pb-science-office/issues/309)** — A/F: odtworzyć w dwóch kartach; odróżnić konflikt od ponowienia identycznej operacji; test PostgreSQL.
+- [ ] **Pilne · [#314 — strona główna /test/ wyświetla JSON](https://github.com/zio-wi-pb-mc/pb-science-office/issues/314)** — F/C: przekierowanie do logowania/dashboardu, zachować health i prefiks; mały samodzielny PR.
+- [ ] **[#308 — wydatek z rezerwy do kategorii spoza planu](https://github.com/zio-wi-pb-mc/pb-science-office/issues/308)** — A/F: sprawdzić regułę, formularz, kwoty i saldo; test regresji.
+- [ ] **[#313 — odtwarzalne uprawnienia grup](https://github.com/zio-wi-pb-mc/pb-science-office/issues/313)** — E/F: uzgodnić macierz z #311, test nowego konta i odebrania członkostwa.
+- [ ] **[#310 — niezależne testy ról i przypisań](https://github.com/zio-wi-pb-mc/pb-science-office/issues/310)** — E lub inny zespół: testy HTML/JSON/CSV, odmowy i cofnięcia dostępu; zapisać rolę, SHA i wyniki.
+- [ ] **[#300 — panel przypisań administratora](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300)** — E/F: sprawdzić istniejący panel i prawa, dodawanie/cofanie przypisań bez nadawania superusera.
+
+!!! note "Nie dubluj pracy"
+    #304, #305, #307 i #312 są formalnie bez wykonawcy, ale obejmuje je otwarty [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315). Pomóż w review lub testach autora zamiast otwierać konkurencyjny PR.
+
+**Jak przejąć zadanie:** sprawdź najnowsze komentarze i istniejące PR-y → przypisz się → napisz krótko plan i ewentualną blokadę → PR z testem → niezależne review, CI i retest. Za zakończone zadania i merytoryczne review przysługują punkty zgodnie z [zasadami leaderboardu](19-dashboard-projektu.md#zasady).
+
+[Aktualna lista zgłoszeń bez wykonawcy](https://github.com/zio-wi-pb-mc/pb-science-office/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) — pomiń wpisy organizacyjne, profile i raporty postępów.
+
 ## Najbliższe zadania
 
 ### P0 — przed pokazem i niezależnym odbiorem
