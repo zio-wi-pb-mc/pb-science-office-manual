@@ -6,6 +6,12 @@
 
 **C — P0:** [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) niezależny odbiór /test/, [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306) docelowa baza. #266/#286 i #279/#280 zakończone.
 
+## Priorytet na najbliższy cykl pracy
+
+[Zaległe PR-y i zadania do domknięcia](16-propozycje-zadan-po-audycie.md#co-kazdy-robi-teraz) · [Zadania bez wykonawcy](16-propozycje-zadan-po-audycie.md#zadania-do-przejecia-bez-wykonawcy-2312)
+
+Każdy student: aktywne Issue, konkretne review lub test. W pierwszej kolejności domykamy #259 → #283, #263, #287, #246 oraz #247/#290 → #306. Nie zmieniamy oceny ani punktacji bez weryfikacji wkładu.
+
 ## Aktualizacja 23 grudnia
 
 - [x] **F:** [#315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) scalony 22.12; czyszczenie filtrów i paginacja poprawione po review. #304/#305/#307/#312 formalnie nadal otwarte — po retestach zamknąć ręcznie, bez ponownej implementacji.
