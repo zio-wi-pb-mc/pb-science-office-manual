@@ -1,14 +1,20 @@
 # Dashboard projektu i leaderboard
 
-**Stan 21.12.2026:** dev `8a96c17`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/50801460852). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
+**Stan 23.12.2026:** dev `5efc5a9`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/51199014727). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
 
 **Priorytet P0:** [#302 — jeden spójny interfejs](https://github.com/zio-wi-pb-mc/pb-science-office/issues/302). F/B wspólny layout, A finanse, E role, C wdrożenie.
 
 **C — P0:** [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) niezależny odbiór /test/, [#306](https://github.com/zio-wi-pb-mc/pb-science-office/issues/306) docelowa baza. #266/#286 i #279/#280 zakończone.
 
-## Nowe zadania — 21.12
+## Aktualizacja 23 grudnia
 
-- **F:** [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) — filtrowanie, kolumna wydziału i powrót z zachowaniem kontekstu (#304/#305/#307/#312); CI PASS, poprawka czyszczenia filtrów po review, następnie retest w przeglądarce. Nie zamyka #302.
+- [x] **F:** [#315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) scalony 22.12; czyszczenie filtrów i paginacja poprawione po review. #304/#305/#307/#312 formalnie nadal otwarte — po retestach zamknąć ręcznie, bez ponownej implementacji.
+- [ ] **E/F:** [#319](https://github.com/zio-wi-pb-mc/pb-science-office/pull/319) / #303 — stabilny klucz po zmianie roku, CI PASS i peer APPROVE; autor domyka merge i retest.
+- [ ] **E/F:** [#320](https://github.com/zio-wi-pb-mc/pb-science-office/pull/320) / #299 — mobilna nawigacja i paginacja, Draft/CI PASS; uzgodniono osobny merge przed #321.
+- [ ] **F/B:** [#321](https://github.com/zio-wi-pb-mc/pb-science-office/pull/321) / #318 — wspólny szablon i nawigacja, Draft/CI PASS; po #320 rebase, sprawdzić jednokrotne ładowanie Bootstrap i widoki 390/768/1134/1440 px. Następnie podpiąć finanse/F01/F02 do wspólnego layoutu (#302).
+- [ ] **F/E:** [#323](https://github.com/zio-wi-pb-mc/pb-science-office/pull/323) / #322 — podpowiedzi kierownika, Draft/CI PASS; uzgodnić zakres widocznych kont i upewnić się, że wybór nazwiska nie nadaje uprawnień.
+- [ ] **B/E/F:** #301/#316 — uzgodniono roboczo maks. jeden F01 na projekt; operator tworzy projekt i przydziela dostęp właścicielowi przez ProjectAssignment. Spisać cały proces (w tym F01 przed projektem) i przekazać prowadzącemu do akceptacji przed implementacją.
+- [ ] **C:** #247/#290 — sprawdzić aktualizację istniejącego wolumenu i restore z rolami; następnie #306. #293/#295 — dopiąć peer review oraz niezależny odbiór #246 na /test/. #230 formalnie otwarte.
 - **B/E/F:** [#316](https://github.com/zio-wi-pb-mc/pb-science-office/issues/316) — uzgodnić powiązanie F01 z projektem; [#317](https://github.com/zio-wi-pb-mc/pb-science-office/issues/317) — uzgodnić wspólny interfejs formularzy; #298 — scenariusze F02 po merge #263.
 - **E/F:** [#313](https://github.com/zio-wi-pb-mc/pb-science-office/issues/313) — odtwarzalne uprawnienia grup; [#314](https://github.com/zio-wi-pb-mc/pb-science-office/issues/314) — start aplikacji kieruje do dashboardu/logowania.
 
@@ -33,10 +39,10 @@
 | Dostęp | Dwie role kierownika, operatorzy; lokalnie dodany odczyt dziekana/rektora. Macierz [#120](https://github.com/zio-wi-pb-mc/pb-science-office/issues/120) zamknięta; implementacja [#311](https://github.com/zio-wi-pb-mc/pb-science-office/issues/311) otwarta. |
 | Import | [PR #259](https://github.com/zio-wi-pb-mc/pb-science-office/pull/259) poprawiony, peer APPROVE; [PR #283](https://github.com/zio-wi-pb-mc/pb-science-office/pull/283) do integracji. Baza historyczna zachowana oddzielnie; spójność przypisań i sekwencji do audytu. |
 | Staging | /test/ zgłoszony jako działający (18.12, smoke PASS, `d008a8e`); #266 zamknięte, #286 scalony. #246 — niezależny odbiór serwera nadal otwarty. /test/mc/ niezależne. |
-| UX | #315 w review (CI PASS); menu na małym ekranie i wspólny layout #302 nadal do poprawy. |
+| UX | #315 na dev, #320/#321 w Draft (CI PASS); #302 nadal otwarte. |
 | Backup/restore | #280 scalony 21.12, #279 zamknięte (PASS z uwagami, osobna baza); #230 nadal otwarte. #247/#290 otwarte. |
 
-**9 otwartych PR-ów w chwili audytu:** #247, #259, #263, #283, #287, #290, #293, #295, #315. [Bieżąca lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
+**12 otwartych PR-ów:** #247, #259, #263, #283, #287, #290, #293, #295, #319, #320, #321, #323. [Bieżąca lista PR](https://github.com/zio-wi-pb-mc/pb-science-office/pulls).
 
 **Nowe zgłoszenia:** [#299 — menu i paginacja](https://github.com/zio-wi-pb-mc/pb-science-office/issues/299) · [#300 — panel przypisań](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300) · [#301 — proces F01](https://github.com/zio-wi-pb-mc/pb-science-office/issues/301).
 

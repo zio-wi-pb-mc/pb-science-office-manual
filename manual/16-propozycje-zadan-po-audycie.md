@@ -1,8 +1,8 @@
 # Co robić teraz
 
-**Stan 21.12.2026:** dev `8a96c17`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/50801460852). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
+**Stan 23.12.2026:** dev `5efc5a9`, [CI PASS](https://github.com/zio-wi-pb-mc/pb-science-office/actions/runs/51199014727). [Studenckie /test/](https://nauka.pb.edu.pl/test/) uruchomiono 18.12 na syntetycznej bazie (zgłoszony SHA `d008a8e`, smoke PASS, [#266](https://github.com/zio-wi-pb-mc/pb-science-office/issues/266)); [PR #286](https://github.com/zio-wi-pb-mc/pb-science-office/pull/286) scalony 20.12. [Instancja prowadzącego /test/mc/](https://nauka.pb.edu.pl/test/mc/) pozostaje odrębna. Niezależny odbiór [#246](https://github.com/zio-wi-pb-mc/pb-science-office/issues/246) na /test/ i aktualnym SHA nadal otwarty.
 
-## Zadania do przejęcia — bez wykonawcy (21.12)
+## Zadania do przejęcia — bez wykonawcy (23.12)
 
 **Masz wolne moce? Wybierz jedno zgłoszenie z poniższej listy, przypisz się jako Assignee i zacznij pracę.** Można działać poza swoim zespołem; przy zmianach finansów, uprawnień i infrastruktury najpierw uzgodnij rozwiązanie z opiekunem modułu.
 
@@ -14,15 +14,21 @@
 - [ ] **[#300 — panel przypisań administratora](https://github.com/zio-wi-pb-mc/pb-science-office/issues/300)** — E/F: sprawdzić istniejący panel i prawa, dodawanie/cofanie przypisań bez nadawania superusera.
 
 !!! note "Nie dubluj pracy"
-    #304, #305, #307 i #312 są formalnie bez wykonawcy, ale obejmuje je otwarty [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315). Pomóż w review lub testach autora zamiast otwierać konkurencyjny PR.
+    #304, #305, #307 i #312 są nadal otwarte, ale [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) jest już scalony. Powtórz test po wdrożeniu i domknij zgłoszenia; nie otwieraj konkurencyjnych PR-ów.
 
 **Jak przejąć zadanie:** sprawdź najnowsze komentarze i istniejące PR-y → przypisz się → napisz krótko plan i ewentualną blokadę → PR z testem → niezależne review, CI i retest. Za zakończone zadania i merytoryczne review przysługują punkty zgodnie z [zasadami leaderboardu](19-dashboard-projektu.md#zasady).
 
 [Aktualna lista zgłoszeń bez wykonawcy](https://github.com/zio-wi-pb-mc/pb-science-office/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) — pomiń wpisy organizacyjne, profile i raporty postępów.
 
-## Aktualizacja 21 grudnia
+## Aktualizacja 23 grudnia
 
-- **F:** [PR #315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) — filtrowanie, kolumna wydziału i powrót z zachowaniem kontekstu (#304/#305/#307/#312); CI PASS, poprawka czyszczenia filtrów po review, następnie retest w przeglądarce. Nie zamyka #302.
+- [x] **F:** [#315](https://github.com/zio-wi-pb-mc/pb-science-office/pull/315) scalony 22.12; czyszczenie filtrów i paginacja poprawione po review. #304/#305/#307/#312 formalnie nadal otwarte — po retestach zamknąć ręcznie, bez ponownej implementacji.
+- [ ] **E/F:** [#319](https://github.com/zio-wi-pb-mc/pb-science-office/pull/319) / #303 — stabilny klucz po zmianie roku, CI PASS i peer APPROVE; autor domyka merge i retest.
+- [ ] **E/F:** [#320](https://github.com/zio-wi-pb-mc/pb-science-office/pull/320) / #299 — mobilna nawigacja i paginacja, Draft/CI PASS; uzgodniono osobny merge przed #321.
+- [ ] **F/B:** [#321](https://github.com/zio-wi-pb-mc/pb-science-office/pull/321) / #318 — wspólny szablon i nawigacja, Draft/CI PASS; po #320 rebase, sprawdzić jednokrotne ładowanie Bootstrap i widoki 390/768/1134/1440 px. Następnie podpiąć finanse/F01/F02 do wspólnego layoutu (#302).
+- [ ] **F/E:** [#323](https://github.com/zio-wi-pb-mc/pb-science-office/pull/323) / #322 — podpowiedzi kierownika, Draft/CI PASS; uzgodnić zakres widocznych kont i upewnić się, że wybór nazwiska nie nadaje uprawnień.
+- [ ] **B/E/F:** #301/#316 — uzgodniono roboczo maks. jeden F01 na projekt; operator tworzy projekt i przydziela dostęp właścicielowi przez ProjectAssignment. Spisać cały proces (w tym F01 przed projektem) i przekazać prowadzącemu do akceptacji przed implementacją.
+- [ ] **C:** #247/#290 — sprawdzić aktualizację istniejącego wolumenu i restore z rolami; następnie #306. #293/#295 — dopiąć peer review oraz niezależny odbiór #246 na /test/. #230 formalnie otwarte.
 - **B/E/F:** [#316](https://github.com/zio-wi-pb-mc/pb-science-office/issues/316) — uzgodnić powiązanie F01 z projektem; [#317](https://github.com/zio-wi-pb-mc/pb-science-office/issues/317) — uzgodnić wspólny interfejs formularzy; #298 — scenariusze F02 po merge #263.
 - **E/F:** [#313](https://github.com/zio-wi-pb-mc/pb-science-office/issues/313) — odtwarzalne uprawnienia grup; [#314](https://github.com/zio-wi-pb-mc/pb-science-office/issues/314) — start aplikacji kieruje do dashboardu/logowania.
 - **C:** #286 i #280 scalone, #266 i #279 zamknięte. Powtórzyć niezależny odbiór #246 na /test/ (nie tylko lokalne Demo); #230 formalnie otwarte.
